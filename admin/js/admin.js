@@ -31,7 +31,7 @@ const Admin = (() => {
                 { label: 'Tickets Sold', value: 8934, icon: 'fa-ticket-alt', type: 'secondary', trend: 31 },
                 { label: 'Upcoming Matches', value: 8, icon: 'fa-calendar', type: 'primary', trend: 0 },
                 { label: 'Revenue from Football', value: 1567800, icon: 'fa-dollar-sign', type: 'success', prefix: '$', trend: 27 },
-                { label: 'Most Popular Match', value: 0, icon: 'fa-star', type: 'secondary', text: 'Simba SC vs Yanga SC' }
+                { label: 'Most Popular Match', value: 0, icon: 'fa-star', type: 'secondary', text: 'Tanzania vs Egypt' }
             ],
             investment: [
                 { label: 'Total Investment Projects', value: 32, icon: 'fa-briefcase', type: 'accent', trend: 10 },
@@ -212,7 +212,7 @@ const Admin = (() => {
             { id: 3, name: 'Robert Sterling', role: 'Investor', country: 'UK', email: 'r.sterling@email.com', date: '2025-08-20', status: 'active', avatar: 'Robert+Sterling' },
             { id: 4, name: 'Grace Nakato', role: 'Event Participant', country: 'Uganda', email: 'grace.n@email.com', date: '2026-01-10', status: 'active', avatar: 'Grace+Nakato' },
             { id: 5, name: 'David Kimani', role: 'Tour Operator', country: 'Kenya', email: 'dkimani@safaris.co.ke', date: '2025-06-15', status: 'active', avatar: 'David+Kimani' },
-            { id: 6, name: 'James Mwangi', role: 'Administrator', country: 'Kenya', email: 'admin@royaltoureastafrica.com', date: '2024-01-01', status: 'active', avatar: 'James+Mwangi' },
+            { id: 6, name: 'Noel Lugono', role: 'Administrator', country: 'Kenya', email: 'admin@royaltoureastafrica.com', date: '2024-01-01', status: 'active', avatar: 'James+Mwangi' },
             { id: 7, name: 'Emma Williams', role: 'Tourist', country: 'Australia', email: 'emma.w@email.com', date: '2026-02-28', status: 'active', avatar: 'Emma+Williams' },
             { id: 8, name: 'Peter Ochieng', role: 'Tour Operator', country: 'Kenya', email: 'pochieng@tours.co.ke', date: '2025-09-12', status: 'suspended', avatar: 'Peter+Ochieng' },
             { id: 9, name: 'Yuki Tanaka', role: 'Investor', country: 'Japan', email: 'y.tanaka@email.com', date: '2025-10-05', status: 'active', avatar: 'Yuki+Tanaka' },
