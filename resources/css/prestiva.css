@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Prestiva website styles (Tailwind)
+   Build: npx tailwindcss -c tailwind.prestiva.config.js -i resources/css/prestiva.css -o public/css/prestiva.css --minify
+   ========================================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------------------
+   Colour palette. Values are "R G B" so Tailwind can add opacity.
+   Light mode is the default; .dark is added only when the visitor picks dark mode.
+   -------------------------------------------------------------------------- */
+:root {
+  --c-bg: 255 255 255;
+  --c-surface: 243 247 251;
+  --c-ink: 15 27 45;
+  --c-muted: 91 106 126;
+  --c-line: 222 229 238;
+  --c-brand: 31 121 181;        /* Prestiva blue, from the logo */
+  --c-brand-ink: 255 255 255;
+  --c-accent: 232 163 61;
+  --c-deep: 11 31 54;
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: 8 15 26;
+  --c-surface: 15 26 42;
+  --c-ink: 234 240 247;
+  --c-muted: 152 168 188;
+  --c-line: 31 46 66;
+  --c-brand: 76 165 224;
+  --c-brand-ink: 6 17 30;
+  --c-accent: 240 183 96;
+  --c-deep: 4 10 18;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+
+  h1, h2, h3 { @apply font-display tracking-tight; }
+
+  /* Keyboard focus is always visible. */
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  /* Page width and side gutter. */
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+
+  .section { @apply py-14 sm:py-20; }
+
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand; }
+
+  .h-section { @apply mt-2 text-balance text-3xl font-extrabold sm:text-4xl; }
+
+  .lead { @apply max-w-2xl text-pretty text-base text-muted sm:text-lg; }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold
+           transition duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-brand text-brand-ink shadow-sm hover:brightness-110; }
+  .btn-ghost { @apply border border-line bg-bg text-ink hover:border-brand hover:text-brand; }
+  .btn-light { @apply bg-white text-deep hover:bg-white/90; }
+  .btn-outline-light { @apply border border-white/40 text-white hover:bg-white/10; }
+  .btn-danger { @apply border border-red-500/40 text-red-600 hover:bg-red-500/10 dark:text-red-400; }
+
+  /* Cards and chips */
+  .card { @apply overflow-hidden rounded-2xl border border-line bg-bg shadow-card; }
+  .card-link { @apply card transition duration-150 hover:-translate-y-0.5 hover:border-brand/50; }
+
+  .chip {
+    @apply inline-flex min-h-9 items-center rounded-full border border-line bg-bg px-3.5 text-sm font-medium
+           text-muted transition hover:border-brand hover:text-brand;
+  }
+  .chip-active { @apply border-brand bg-brand text-brand-ink hover:text-brand-ink; }
+
+  .badge { @apply inline-flex items-center rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-muted; }
+  .badge-warn { @apply bg-accent/15 text-ink; }
+  .badge-ok { @apply bg-emerald-500/15 text-emerald-700 dark:text-emerald-300; }
+
+  /* Forms */
+  .label { @apply mb-1.5 block text-sm font-medium; }
+  .input {
+    @apply block min-h-11 w-full rounded-xl border border-line bg-bg px-3.5 text-base text-ink
+           placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30;
+  }
+  textarea.input { @apply py-2.5; }
+  .field-error { @apply mt-1 text-sm text-red-600 dark:text-red-400; }
+
+  .prose-lite p { @apply mb-4 leading-relaxed text-muted; }
+}
+
+/* Loader: shown once per browser session (see public/js/prestiva.js). */
+.no-loader #page-loader { display: none; }

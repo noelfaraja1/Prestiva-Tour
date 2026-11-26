@@ -1,1757 +1,641 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prestiva - Premium Tourism, Events & Football Packages</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Prestiva | Explore East Africa. Experience World-Class Events.</title>
+  <meta name="description" content="Prestiva: safaris, Zanzibar beaches, Kilimanjaro, football and event travel packages, premium hotels, transport and investment opportunities across Tanzania and East Africa.">
+  <meta name="theme-color" content="#2380BF">
+  <meta property="og:title" content="Prestiva | Explore East Africa. Experience World-Class Events.">
+  <meta property="og:description" content="Tourism, events, hospitality, transport and investment in one platform. Powered by Destination Tanzania.">
+  <meta property="og:image" content="images/prestiva/hero-safari.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -100 640 640'%3E%3Crect x='-60' y='-100' width='640' height='640' rx='140' fill='%23fff'/%3E%3Cpath fill='%232380BF' d='M0 0H392C452 0 508 44 518 115H88Z'/%3E%3Cpath fill='%232380BF' d='M518 212H229C188 212 141 238 123 290L72 432H186L223 327H392C452 327 508 283 518 212Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preload" as="image" href="images/prestiva/hero-safari.jpg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.remove('no-js');
+    try { if (localStorage.getItem('prv-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
-        <div class="loader">
-            <div class="loader-dot"></div>
-            <div class="loader-dot"></div>
-            <div class="loader-dot"></div>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- Reusable logo mark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Prestiva "P" mark, traced from the official logo. Colour follows currentColor. -->
+    <symbol id="logo-mark" viewBox="0 0 518 432">
+      <path fill="currentColor" d="M0 0H392C452 0 508 44 518 115H88Z"/>
+      <path fill="currentColor" d="M518 212H229C188 212 141 238 123 290L72 432H186L223 327H392C452 327 508 283 518 212Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Loading screen -->
+<div class="loading-screen" id="loading-screen" role="status" aria-label="Loading Prestiva">
+  <div class="loader-inner">
+    <svg class="logo-mark"><use href="#logo-mark"/></svg>
+    <span class="loader-word">Prestiva</span>
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+<div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+<!-- ================================================================ NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo" aria-label="Prestiva home">
+      <svg class="logo-mark"><use href="#logo-mark"/></svg>
+      <span class="logo-text"><b>Prestiva</b></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" data-i18n="nav.home" class="is-current">Home</a></li>
+      <li><a href="#destinations" data-i18n="nav.destinations">Destinations</a></li>
+      <li><a href="#packages" data-i18n="nav.packages">Packages</a></li>
+      <li><a href="#football" data-i18n="nav.football">Football</a></li>
+      <li><a href="#miss-world" data-i18n="nav.missworld">Miss World</a></li>
+      <li><a href="#hotels" data-i18n="nav.hotels">Hotels</a></li>
+      <li><a href="#transport" data-i18n="nav.transport">Transport</a></li>
+      <li><a href="#investments" data-i18n="nav.invest">Invest</a></li>
+      <li><a href="#sports" data-i18n="nav.sports">Sports</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="pill-btn search-btn" id="open-search" aria-label="Search (Ctrl+K)"><i class="fas fa-magnifying-glass"></i><kbd>Ctrl K</kbd></button>
+      <div class="dropdown" id="prefs">
+        <button class="pill-btn" id="prefs-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language and currency"><i class="fas fa-globe"></i><span id="prefs-label">EN · USD</span></button>
+        <div class="dropdown-menu" role="menu">
+          <h4>Language</h4>
+          <button role="menuitemradio" data-lang="en" aria-checked="true">English</button>
+          <button role="menuitemradio" data-lang="sw" aria-checked="false">Kiswahili</button>
+          <button role="menuitemradio" data-lang="fr" aria-checked="false">Français</button>
+          <h4>Currency</h4>
+          <div class="currency-grid">
+            <button role="menuitemradio" data-cur="USD" aria-checked="true">USD</button>
+            <button role="menuitemradio" data-cur="TZS" aria-checked="false">TZS</button>
+            <button role="menuitemradio" data-cur="EUR" aria-checked="false">EUR</button>
+            <button role="menuitemradio" data-cur="GBP" aria-checked="false">GBP</button>
+            <button role="menuitemradio" data-cur="KES" aria-checked="false">KES</button>
+          </div>
         </div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><i class="fas fa-moon"></i></button>
+      <button class="icon-btn" id="favorites-btn" aria-label="Open favourites"><i class="fas fa-heart"></i><span class="count" id="favorites-count">0</span></button>
+      <button class="btn btn--brand book-btn" data-book data-i18n="bookNow">Book Now</button>
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
-
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-wrapper">
-                <div class="logo">
-                    <i class="fas fa-globe"></i>
-                    <span>Prestiva</span>
-                </div>
-                
-                <!-- Hamburger Menu -->
-                <div class="hamburger" id="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-
-                <!-- Navigation Links -->
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="#home" class="nav-link">Home</a></li>
-                    <li><a href="#tours" class="nav-link">Tours</a></li>
-                    <li><a href="#football" class="nav-link">Football Packages</a></li>
-                    <li><a href="#hotels" class="nav-link">Hotels</a></li>
-                    <li><a href="#transportation" class="nav-link">Transportation</a></li>
-                    <li><a href="#investments" class="nav-link">Investments</a></li>
-                    <li><a href="#marathon" class="nav-link">Events</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                    <!-- <li><a href="admin/index.html" class="nav-link">Dashboard</a></li> -->
-                </ul>
-
-                <!-- Right Navigation Items -->
-                <div class="nav-right">
-                    <button id="dark-mode-toggle" class="dark-mode-btn">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                    <button id="favorites-btn" class="favorites-btn">
-                        <i class="fas fa-heart"></i>
-                        <span id="favorites-count" class="badge">0</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">Explore East Africa & Experience World-Class Football Events</h1>
-                <p class="hero-subtitle">Discover unforgettable destinations, watch incredible football matches, and create lifetime memories</p>
-                
-                <!-- Search Form -->
-                <div class="search-form">
-                    <input type="text" id="search-input" placeholder="Search packages, destinations, or events..." class="search-input">
-                    <button class="search-btn" onclick="searchPackages()">
-                        <i class="fas fa-search"></i>
-                    </button>
-                </div>
-
-                <!-- CTA Buttons -->
-                <div class="cta-buttons">
-                    <button class="btn btn-primary" onclick="scrollToSection('tours')">Explore Tours</button>
-                    <button class="btn btn-secondary" onclick="scrollToSection('football')">Football Packages</button>
-                </div>
-            </div>
-        </div>
-        <video autoplay muted loop class="hero-background">
-            <source src="https://videos.pexels.com/video-files/5739149/5739149-sd_540_960_25fps.mp4" type="video/mp4">
-        </video>
-    </section>
-
-    <!-- Statistics Section -->
-    <section class="statistics">
-        <div class="container">
-            <h2 class="section-title">Prestiva by Numbers</h2>
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number" data-target="500">0</div>
-                    <span class="stat-label">Tours Available</span>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="100">0</div>
-                    <span class="stat-label">Partner Hotels</span>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="50">0</div>
-                    <span class="stat-label">Match Packages</span>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="10000">0</div>
-                    <span class="stat-label">Happy Travelers</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Destinations -->
-    <section class="featured-destinations">
-        <div class="container">
-            <h2 class="section-title">Featured Destinations</h2>
-            <div class="destinations-grid">
-                <!-- Zanzibar -->
-                <div class="destination-card" data-destination="zanzibar">
-                    <div class="destination-image">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn_sKyGahqP21srIL3NxgKLuuJqrP1MFP0ECN2oq_QNQ&s=10" alt="Zanzibar">
-                        <div class="destination-overlay">
-                            <button class="btn btn-white btn-sm" onclick="openPackageDetails('zanzibar')">Learn More</button>
-                        </div>
-                    </div>
-                    <div class="destination-info">
-                        <h3>Zanzibar</h3>
-                        <p>Pristine beaches with crystal-clear waters and exotic marine life</p>
-                        <div class="destination-stats">
-                            <span><i class="fas fa-star"></i> 4.9</span>
-                            <span><i class="fas fa-users"></i> 2.5K</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Serengeti -->
-                <div class="destination-card" data-destination="serengeti">
-                    <div class="destination-image">
-                        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=500&h=300&fit=crop" alt="Serengeti">
-                        <div class="destination-overlay">
-                            <button class="btn btn-white btn-sm" onclick="openPackageDetails('serengeti')">Learn More</button>
-                        </div>
-                    </div>
-                    <div class="destination-info">
-                        <h3>Serengeti</h3>
-                        <p>Witness the great migration and encounter Africa's greatest wildlife</p>
-                        <div class="destination-stats">
-                            <span><i class="fas fa-star"></i> 4.8</span>
-                            <span><i class="fas fa-users"></i> 3.2K</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Ngorongoro -->
-                <div class="destination-card" data-destination="ngorongoro">
-                    <div class="destination-image">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFHNX2yw-DKuNtQXoQlu_r_mtaJlTUxFimcDTkHXVZo9Xe4TU_SsahW2w&s=10" alt="Ngorongoro">
-                        <div class="destination-overlay">
-                            <button class="btn btn-white btn-sm" onclick="openPackageDetails('ngorongoro')">Learn More</button>
-                        </div>
-                    </div>
-                    <div class="destination-info">
-                        <h3>Ngorongoro</h3>
-                        <p>Explore the world's largest volcanic crater filled with incredible wildlife</p>
-                        <div class="destination-stats">
-                            <span><i class="fas fa-star"></i> 4.7</span>
-                            <span><i class="fas fa-users"></i> 1.8K</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Mount Kilimanjaro -->
-                <div class="destination-card" data-destination="kilimanjaro">
-                    <div class="destination-image">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuWTEIItDMd_sd345cGd5sDqzuALKuWQxlWg&s" alt="Mount Kilimanjaro">
-                        <div class="destination-overlay">
-                            <button class="btn btn-white btn-sm" onclick="openPackageDetails('kilimanjaro')">Learn More</button>
-                        </div>
-                    </div>
-                    <div class="destination-info">
-                        <h3>Mount Kilimanjaro</h3>
-                        <p>Climb Africa's highest peak and reach the roof of the continent</p>
-                        <div class="destination-stats">
-                            <span><i class="fas fa-star"></i> 4.9</span>
-                            <span><i class="fas fa-users"></i> 1.5K</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Nairobi -->
-                <div class="destination-card" data-destination="nairobi">
-                    <div class="destination-image">
-                        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=500&h=300&fit=crop" alt="Nairobi">
-                        <div class="destination-overlay">
-                            <button class="btn btn-white btn-sm" onclick="openPackageDetails('nairobi')">Learn More</button>
-                        </div>
-                    </div>
-                    <div class="destination-info">
-                        <h3>Nairobi</h3>
-                        <p>Experience urban wildlife and cultural richness in Kenya's vibrant capital</p>
-                        <div class="destination-stats">
-                            <span><i class="fas fa-star"></i> 4.6</span>
-                            <span><i class="fas fa-users"></i> 2.1K</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Kigali -->
-                <div class="destination-card" data-destination="kigali">
-                    <div class="destination-image">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb1bwgL8N49EQGwpdqrORYLaBCaY-R74hDQA&s" alt="Kigali">
-                        <div class="destination-overlay">
-                            <button class="btn btn-white btn-sm" onclick="openPackageDetails('kigali')">Learn More</button>
-                        </div>
-                    </div>
-                    <div class="destination-info">
-                        <h3>Arusha</h3>
-                        <p>Discover Rwanda's cultural heritage, gorilla trekking, and mountain landscapes</p>
-                        <div class="destination-stats">
-                            <span><i class="fas fa-star"></i> 4.8</span>
-                            <span><i class="fas fa-users"></i> 1.9K</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tourism Packages Section -->
-    <section id="tours" class="tours-section">
-        <div class="container">
-            <h2 class="section-title">Popular Tourism Packages</h2>
-            <div class="packages-grid">
-                <!-- Serengeti Safari -->
-                <div class="package-card" data-favorite="serengeti-safari">
-                    <div class="package-image">
-                        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=400&h=250&fit=crop" alt="Serengeti Safari">
-                        <div class="package-badge">Popular</div>
-                        <button class="favorite-btn" onclick="toggleFavorite('serengeti-safari')">
-                            <i class="far fa-heart"></i>
-                        </button>
-                    </div>
-                    <div class="package-info">
-                        <div class="package-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <span>(245)</span>
-                        </div>
-                        <h3>Serengeti Safari</h3>
-                        <p>Experience the magic of the great migration and encounter the Big Five</p>
-                        <div class="package-details">
-                            <span class="duration"><i class="fas fa-calendar"></i> 3 Days</span>
-                            <span class="location"><i class="fas fa-map-marker-alt"></i> Tanzania</span>
-                        </div>
-                        <div class="package-price">
-                            <span class="price">$1,299</span>
-                            <span class="per-person">per person</span>
-                        </div>
-                        <button class="btn btn-primary btn-block" onclick="openBookingModal('Serengeti Safari', 1299)">Book Now</button>
-                    </div>
-                </div>
-
-                <!-- Zanzibar Beach Holiday -->
-                <div class="package-card" data-favorite="zanzibar-beach">
-                    <div class="package-image">
-                        <img src="https://static.wixstatic.com/media/5844df_568c98ed75f04559830d1233ef93eb7c~mv2.jpg/v1/fill/w_588,h_366,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/5844df_568c98ed75f04559830d1233ef93eb7c~mv2.jpg" alt="Zanzibar Beach">
-                        <div class="package-badge">Bestseller</div>
-                        <button class="favorite-btn" onclick="toggleFavorite('zanzibar-beach')">
-                            <i class="far fa-heart"></i>
-                        </button>
-                    </div>
-                    <div class="package-info">
-                        <div class="package-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(382)</span>
-                        </div>
-                        <h3>Zanzibar Beach Holiday</h3>
-                        <p>Relax on pristine beaches with crystal waters and world-class resorts</p>
-                        <div class="package-details">
-                            <span class="duration"><i class="fas fa-calendar"></i> 5 Days</span>
-                            <span class="location"><i class="fas fa-map-marker-alt"></i> Zanzibar</span>
-                        </div>
-                        <div class="package-price">
-                            <span class="price">$899</span>
-                            <span class="per-person">per person</span>
-                        </div>
-                        <button class="btn btn-primary btn-block" onclick="openBookingModal('Zanzibar Beach Holiday', 899)">Book Now</button>
-                    </div>
-                </div>
-
-                <!-- Ngorongoro Adventure -->
-                <div class="package-card" data-favorite="ngorongoro-adv">
-                    <div class="package-image">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXaUdRzzt5f3v8bBdX2csyxdEtzKAALicDmQ&s" alt="Ngorongoro">
-                        <button class="favorite-btn" onclick="toggleFavorite('ngorongoro-adv')">
-                            <i class="far fa-heart"></i>
-                        </button>
-                    </div>
-                    <div class="package-info">
-                        <div class="package-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <span>(128)</span>
-                        </div>
-                        <h3>Ngorongoro Adventure</h3>
-                        <p>Explore the crater floor and witness nature's spectacular wildlife gathering</p>
-                        <div class="package-details">
-                            <span class="duration"><i class="fas fa-calendar"></i> 2 Days</span>
-                            <span class="location"><i class="fas fa-map-marker-alt"></i> Tanzania</span>
-                        </div>
-                        <div class="package-price">
-                            <span class="price">$699</span>
-                            <span class="per-person">per person</span>
-                        </div>
-                        <button class="btn btn-primary btn-block" onclick="openBookingModal('Ngorongoro Adventure', 699)">Book Now</button>
-                    </div>
-                </div>
-
-                <!-- Kilimanjaro Trek -->
-                <div class="package-card" data-favorite="kilimanjaro-trek">
-                    <div class="package-image">
-                        <img src="https://www.explore2africa.com/travel/assets/img/6-days-kilimanjaro-hike-from-arusha.webp" alt="Kilimanjaro">
-                        <div class="package-badge">Premium</div>
-                        <button class="favorite-btn" onclick="toggleFavorite('kilimanjaro-trek')">
-                            <i class="far fa-heart"></i>
-                        </button>
-                    </div>
-                    <div class="package-info">
-                        <div class="package-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <span>(156)</span>
-                        </div>
-                        <h3>Kilimanjaro Trek</h3>
-                        <p>Climb Africa's highest peak with expert guides and premium support</p>
-                        <div class="package-details">
-                            <span class="duration"><i class="fas fa-calendar"></i> 7 Days</span>
-                            <span class="location"><i class="fas fa-map-marker-alt"></i> Tanzania</span>
-                        </div>
-                        <div class="package-price">
-                            <span class="price">$1,899</span>
-                            <span class="per-person">per person</span>
-                        </div>
-                        <button class="btn btn-primary btn-block" onclick="openBookingModal('Kilimanjaro Trek', 1899)">Book Now</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Football Match Packages Section -->
-    <section id="football" class="football-section">
-        <div class="container">
-            <h2 class="section-title">Football Match Packages</h2>
-            <p class="section-subtitle">Experience World-Class Football Events with Premium Packages</p>
-            <div class="football-packages-grid">
-                <!-- Tanzania vs Kenya -->
-                <div class="football-card" data-favorite="tz-vs-ke">
-                    <div class="football-image">
-                        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=250&fit=crop" alt="Tanzania vs Kenya">
-                        <div class="match-badge">Exciting Match</div>
-                        <button class="favorite-btn" onclick="toggleFavorite('tz-vs-ke')">
-                            <i class="far fa-heart"></i>
-                        </button>
-                    </div>
-                    <div class="football-info">
-                        <h3>Tanzania vs Kenya</h3>
-                        <div class="match-details">
-                            <span class="stadium"><i class="fas fa-building"></i> Dar es Salaam Stadium</span>
-                            <span class="date"><i class="fas fa-calendar-alt"></i> March 15, 2027</span>
-                        </div>
-                        <div class="package-inclusions">
-                            <span class="inclusion"><i class="fas fa-check"></i> Hotel Included</span>
-                            <span class="inclusion"><i class="fas fa-check"></i> Transport Included</span>
-                            <span class="inclusion"><i class="fas fa-check"></i> Match Ticket</span>
-                        </div>
-                        <div class="package-price">
-                            <span class="price">$599</span>
-                            <span class="per-person">all-inclusive</span>
-                        </div>
-                        <div class="football-buttons">
-                            <button class="btn btn-secondary btn-sm" onclick="openPackageDetails('tz-vs-ke')">View Details</button>
-                            <button class="btn btn-primary btn-sm" onclick="openBookingModal('Tanzania vs Kenya Package', 599)">Book Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Uganda vs Rwanda -->
-                <div class="football-card" data-favorite="ug-vs-rw">
-                    <div class="football-image">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhBbSG6DVcIUp_eY8Mhc3qtjWyhuTM-CAXFQ&s" alt="Uganda vs Rwanda">
-                        <button class="favorite-btn" onclick="toggleFavorite('ug-vs-rw')">
-                            <i class="far fa-heart"></i>
-                        </button>
-                    </div>
-                    <div class="football-info">
-                        <h3>Uganda vs Rwanda</h3>
-                        <div class="match-details">
-                            <span class="stadium"><i class="fas fa-building"></i> Kampala National Stadium</span>
-                            <span class="date"><i class="fas fa-calendar-alt"></i> April 10, 2027</span>
-                        </div>
-                        <div class="package-inclusions">
-                            <span class="inclusion"><i class="fas fa-check"></i> Hotel Included</span>
-                            <span class="inclusion"><i class="fas fa-check"></i> Transport Included</span>
-                            <span class="inclusion"><i class="fas fa-check"></i> Match Ticket</span>
-                        </div>
-                        <div class="package-price">
-                            <span class="price">$549</span>
-                            <span class="per-person">all-inclusive</span>
-                        </div>
-                        <div class="football-buttons">
-                            <button class="btn btn-secondary btn-sm" onclick="openPackageDetails('ug-vs-rw')">View Details</button>
-                            <button class="btn btn-primary btn-sm" onclick="openBookingModal('Uganda vs Rwanda Package', 549)">Book Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- AFCON 2027 Opening Match -->
-                <div class="football-card featured" data-favorite="afcon-opening">
-                    <div class="football-image">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ72aIMq_muMa3QNpoUOoAliT0RwbKBA5HTCw&s" alt="AFCON Opening">
-                        <div class="match-badge featured-badge">Featured</div>
-                        <button class="favorite-btn" onclick="toggleFavorite('afcon-opening')">
-                            <i class="far fa-heart"></i>
-                        </button>
-                    </div>
-                    <div class="football-info">
-                        <h3>AFCON 2027 Opening Match</h3>
-                        <div class="match-details">
-                            <span class="stadium"><i class="fas fa-building"></i> International Stadium</span>
-                            <span class="date"><i class="fas fa-calendar-alt"></i> January 8, 2027</span>
-                        </div>
-                        <div class="package-inclusions">
-                            <span class="inclusion"><i class="fas fa-check"></i> 5-Star Hotel</span>
-                            <span class="inclusion"><i class="fas fa-check"></i> VIP Transport</span>
-                            <span class="inclusion"><i class="fas fa-check"></i> Premium Seat</span>
-                        </div>
-                        <div class="package-price">
-                            <span class="price">$1,299</span>
-                            <span class="per-person">premium package</span>
-                        </div>
-                        <div class="football-buttons">
-                            <button class="btn btn-secondary btn-sm" onclick="openPackageDetails('afcon-opening')">View Details</button>
-                            <button class="btn btn-primary btn-sm" onclick="openBookingModal('AFCON 2027 Opening Match', 1299)">Book Now</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- AFCON 2027 Final Match -->
-                <div class="football-card featured" data-favorite="afcon-final">
-                    <div class="football-image">
-                        <img src="https://images.unsplash.com/photo-1516635892429-4f9b5328e1da?w=400&h=250&fit=crop" alt="AFCON Final">
-                        <div class="match-badge featured-badge">VIP Experience</div>
-                        <button class="favorite-btn" onclick="toggleFavorite('afcon-final')">
-                            <i class="far fa-heart"></i>
-                        </button>
-                    </div>
-                    <div class="football-info">
-                        <h3>AFCON 2027 Final Match</h3>
-                        <div class="match-details">
-                            <span class="stadium"><i class="fas fa-building"></i> Main Stadium</span>
-                            <span class="date"><i class="fas fa-calendar-alt"></i> February 5, 2027</span>
-                        </div>
-                        <div class="package-inclusions">
-                            <span class="inclusion"><i class="fas fa-check"></i> Luxury 5-Star Hotel</span>
-                            <span class="inclusion"><i class="fas fa-check"></i> Limousine Service</span>
-                            <span class="inclusion"><i class="fas fa-check"></i> VIP Box Seat</span>
-                        </div>
-                        <div class="package-price">
-                            <span class="price">$1,999</span>
-                            <span class="per-person">ultimate package</span>
-                        </div>
-                        <div class="football-buttons">
-                            <button class="btn btn-secondary btn-sm" onclick="openPackageDetails('afcon-final')">View Details</button>
-                            <button class="btn btn-primary btn-sm" onclick="openBookingModal('AFCON 2027 Final Match', 1999)">Book Now</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Hotel Booking Section -->
-    <section id="hotels" class="hotels-section">
-        <div class="container">
-            <h2 class="section-title">Premium Hotel Selection</h2>
-            <div class="hotels-filter">
-                <input type="text" id="hotel-search" placeholder="Search hotels..." class="search-input" onkeyup="filterHotels()">
-            </div>
-            <div class="hotels-grid">
-                <!-- Hotel 1 -->
-                <div class="hotel-card">
-                    <div class="hotel-image">
-                        <img src="https://images.unsplash.com/photo-1570129477492-45a003537e1b?w=400&h=280&fit=crop" alt="Serengeti Safari Lodge">
-                        <div class="hotel-badge">5 Star</div>
-                    </div>
-                    <div class="hotel-info">
-                        <h3>Serengeti Safari Lodge</h3>
-                        <div class="hotel-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(324)</span>
-                        </div>
-                        <p class="hotel-location"><i class="fas fa-map-marker-alt"></i> Serengeti, Tanzania</p>
-                        <div class="hotel-amenities">
-                            <span><i class="fas fa-wifi"></i> WiFi</span>
-                            <span><i class="fas fa-utensils"></i> Restaurant</span>
-                            <span><i class="fas fa-swimming-pool"></i> Pool</span>
-                        </div>
-                        <div class="hotel-price">
-                            <span class="price">$450</span>
-                            <span class="per-night">per night</span>
-                        </div>
-                        <button class="btn btn-primary btn-block" onclick="openBookingModal('Serengeti Safari Lodge', 450)">Reserve Now</button>
-                    </div>
-                </div>
-
-                <!-- Hotel 2 -->
-                <div class="hotel-card">
-                    <div class="hotel-image">
-                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=280&fit=crop" alt="Zanzibar Beach Resort">
-                        <div class="hotel-badge">5 Star</div>
-                    </div>
-                    <div class="hotel-info">
-                        <h3>Zanzibar Beach Resort</h3>
-                        <div class="hotel-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(512)</span>
-                        </div>
-                        <p class="hotel-location"><i class="fas fa-map-marker-alt"></i> Zanzibar, Tanzania</p>
-                        <div class="hotel-amenities">
-                            <span><i class="fas fa-wifi"></i> WiFi</span>
-                            <span><i class="fas fa-utensils"></i> Restaurant</span>
-                            <span><i class="fas fa-swimming-pool"></i> Pool</span>
-                        </div>
-                        <div class="hotel-price">
-                            <span class="price">$350</span>
-                            <span class="per-night">per night</span>
-                        </div>
-                        <button class="btn btn-primary btn-block" onclick="openBookingModal('Zanzibar Beach Resort', 350)">Reserve Now</button>
-                    </div>
-                </div>
-
-                <!-- Hotel 3 -->
-                <div class="hotel-card">
-                    <div class="hotel-image">
-                        <img src="https://images.unsplash.com/photo-1496350174970-e441c37811a0?w=400&h=280&fit=crop" alt="Nairobi Luxury Hotel">
-                        <div class="hotel-badge">5 Star</div>
-                    </div>
-                    <div class="hotel-info">
-                        <h3>Nairobi Luxury Hotel</h3>
-                        <div class="hotel-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <span>(456)</span>
-                        </div>
-                        <p class="hotel-location"><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
-                        <div class="hotel-amenities">
-                            <span><i class="fas fa-wifi"></i> WiFi</span>
-                            <span><i class="fas fa-utensils"></i> Restaurant</span>
-                            <span><i class="fas fa-swimming-pool"></i> Pool</span>
-                        </div>
-                        <div class="hotel-price">
-                            <span class="price">$300</span>
-                            <span class="per-night">per night</span>
-                        </div>
-                        <button class="btn btn-primary btn-block" onclick="openBookingModal('Nairobi Luxury Hotel', 300)">Reserve Now</button>
-                    </div>
-                </div>
-
-                <!-- Hotel 4 -->
-                <div class="hotel-card">
-                    <div class="hotel-image">
-                        <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=400&h=280&fit=crop" alt="Kigali Boutique Hotel">
-                        <div class="hotel-badge">4 Star</div>
-                    </div>
-                    <div class="hotel-info">
-                        <h3>Kigali Boutique Hotel</h3>
-                        <div class="hotel-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(289)</span>
-                        </div>
-                        <p class="hotel-location"><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</p>
-                        <div class="hotel-amenities">
-                            <span><i class="fas fa-wifi"></i> WiFi</span>
-                            <span><i class="fas fa-utensils"></i> Restaurant</span>
-                            <span><i class="fas fa-gym"></i> Gym</span>
-                        </div>
-                        <div class="hotel-price">
-                            <span class="price">$200</span>
-                            <span class="per-night">per night</span>
-                        </div>
-                        <button class="btn btn-primary btn-block" onclick="openBookingModal('Kigali Boutique Hotel', 200)">Reserve Now</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Transportation Section -->
-    <section id="transportation" class="transportation-section">
-        <div class="container">
-            <h2 class="section-title">Transportation Services</h2>
-            <div class="transportation-grid">
-                <!-- Airport Transfer -->
-                <div class="transport-card">
-                    <div class="transport-icon">
-                        <i class="fas fa-car"></i>
-                    </div>
-                    <h3>Airport Transfer</h3>
-                    <p>Comfortable pick-up and drop-off service from major airports</p>
-                    <ul class="transport-features">
-                        <li><i class="fas fa-check"></i> 24/7 Availability</li>
-                        <li><i class="fas fa-check"></i> Professional Drivers</li>
-                        <li><i class="fas fa-check"></i> Air-Conditioned Vehicles</li>
-                    </ul>
-                    <button class="btn btn-secondary" onclick="openBookingModal('Airport Transfer', 85)">From $85</button>
-                </div>
-
-                <!-- Car Rental -->
-                <div class="transport-card">
-                    <div class="transport-icon">
-                        <i class="fas fa-car-side"></i>
-                    </div>
-                    <h3>Car Rental</h3>
-                    <p>Wide selection of vehicles for your self-drive adventure</p>
-                    <ul class="transport-features">
-                        <li><i class="fas fa-check"></i> Various Vehicle Types</li>
-                        <li><i class="fas fa-check"></i> Full Insurance Coverage</li>
-                        <li><i class="fas fa-check"></i> GPS & Maps Included</li>
-                    </ul>
-                    <button class="btn btn-secondary" onclick="openBookingModal('Car Rental', 120)">From $120</button>
-                </div>
-
-                <!-- Shuttle Bus -->
-                <div class="transport-card">
-                    <div class="transport-icon">
-                        <i class="fas fa-bus"></i>
-                    </div>
-                    <h3>Shuttle Bus</h3>
-                    <p>Affordable group transportation for tours and events</p>
-                    <ul class="transport-features">
-                        <li><i class="fas fa-check"></i> Comfortable Seating</li>
-                        <li><i class="fas fa-check"></i> Scheduled Routes</li>
-                        <li><i class="fas fa-check"></i> Tour Guide Included</li>
-                    </ul>
-                    <button class="btn btn-secondary" onclick="openBookingModal('Shuttle Bus', 45)">From $45</button>
-                </div>
-
-                <!-- Private Chauffeur -->
-                <div class="transport-card">
-                    <div class="transport-icon">
-                        <i class="fas fa-crown"></i>
-                    </div>
-                    <h3>Private Chauffeur</h3>
-                    <p>Exclusive personal driver service for premium experience</p>
-                    <ul class="transport-features">
-                        <li><i class="fas fa-check"></i> Luxury Vehicles</li>
-                        <li><i class="fas fa-check"></i> Flexible Schedule</li>
-                        <li><i class="fas fa-check"></i> Local Expertise</li>
-                    </ul>
-                    <button class="btn btn-secondary" onclick="openBookingModal('Private Chauffeur', 200)">From $200</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Investment Hub Section -->
-    <section id="investments" class="investment-section">
-        <div class="container">
-            <h2 class="section-title">Investment Opportunities Hub</h2>
-            <p class="section-subtitle">Discover lucrative investment opportunities across East Africa's tourism sector</p>
-            
-            <!-- Investment Filter -->
-            <div class="investment-filters">
-                <select id="investment-filter" onchange="filterInvestments()" class="filter-select">
-                    <option value="">All Categories</option>
-                    <option value="Hotel & Resort Development">Hotel & Resort Development</option>
-                    <option value="Eco-Tourism Projects">Eco-Tourism Projects</option>
-                    <option value="Safari Camps & Lodges">Safari Camps & Lodges</option>
-                    <option value="Sports Infrastructure">Sports Infrastructure Development</option>
-                    <option value="Football Academies">Football Academies</option>
-                    <option value="Stadium Partnerships">Stadium Partnerships</option>
-                    <option value="Transportation Services">Tourism Transportation Services</option>
-                    <option value="Holiday Homes">Holiday Homes & Real Estate</option>
-                    <option value="Conference Centers">Conference & Exhibition Centers</option>
-                    <option value="Beach Resorts">Beach Resort Developments</option>
-                </select>
-            </div>
-
-            <!-- Investment Cards -->
-            <div class="investments-grid">
-                <!-- Investment 1 -->
-                <div class="investment-card" data-category="Hotel & Resort Development">
-                    <div class="investment-image">
-                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=250&fit=crop" alt="Luxury Resort">
-                        <div class="investment-badge roi">ROI: 18%</div>
-                    </div>
-                    <div class="investment-info">
-                        <h3>Zanzibar Luxury Resort Development</h3>
-                        <p class="investment-location"><i class="fas fa-map-marker-alt"></i> Zanzibar, Tanzania</p>
-                        <div class="investment-details">
-                            <span><strong>Investment Required:</strong> $2,500,000</span>
-                            <span><strong>Expected ROI:</strong> 18% per annum</span>
-                            <span><strong>Risk Level:</strong> <span class="risk-low">Low</span></span>
-                            <span><strong>Timeline:</strong> 36 months</span>
-                        </div>
-                        <p class="investment-description">Develop a 150-room luxury 5-star resort on pristine Zanzibar beaches with world-class amenities.</p>
-                        <button class="btn btn-secondary btn-sm" onclick="openInvestmentDetails('Zanzibar Luxury Resort', 2500000, 18)">View Details</button>
-                    </div>
-                </div>
-
-                <!-- Investment 2 -->
-                <div class="investment-card" data-category="Safari Camps & Lodges">
-                    <div class="investment-image">
-                        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=400&h=250&fit=crop" alt="Safari Lodge">
-                        <div class="investment-badge roi">ROI: 15%</div>
-                    </div>
-                    <div class="investment-info">
-                        <h3>Serengeti Eco-Safari Lodge</h3>
-                        <p class="investment-location"><i class="fas fa-map-marker-alt"></i> Serengeti, Tanzania</p>
-                        <div class="investment-details">
-                            <span><strong>Investment Required:</strong> $1,800,000</span>
-                            <span><strong>Expected ROI:</strong> 15% per annum</span>
-                            <span><strong>Risk Level:</strong> <span class="risk-low">Low</span></span>
-                            <span><strong>Timeline:</strong> 30 months</span>
-                        </div>
-                        <p class="investment-description">Sustainable safari lodge with 60 rooms, offering premium wildlife experience and eco-tourism.</p>
-                        <button class="btn btn-secondary btn-sm" onclick="openInvestmentDetails('Serengeti Eco-Safari Lodge', 1800000, 15)">View Details</button>
-                    </div>
-                </div>
-
-                <!-- Investment 3 -->
-                <div class="investment-card" data-category="Sports Infrastructure">
-                    <div class="investment-image">
-                        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=250&fit=crop" alt="Stadium">
-                        <div class="investment-badge roi">ROI: 22%</div>
-                    </div>
-                    <div class="investment-info">
-                        <h3>Regional Sports Stadium Complex</h3>
-                        <p class="investment-location"><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
-                        <div class="investment-details">
-                            <span><strong>Investment Required:</strong> $5,000,000</span>
-                            <span><strong>Expected ROI:</strong> 22% per annum</span>
-                            <span><strong>Risk Level:</strong> <span class="risk-medium">Medium</span></span>
-                            <span><strong>Timeline:</strong> 48 months</span>
-                        </div>
-                        <p class="investment-description">40,000-capacity stadium with modern facilities for football, athletics, and international events.</p>
-                        <button class="btn btn-secondary btn-sm" onclick="openInvestmentDetails('Regional Sports Stadium', 5000000, 22)">View Details</button>
-                    </div>
-                </div>
-
-                <!-- Investment 4 -->
-                <div class="investment-card" data-category="Football Academies">
-                    <div class="investment-image">
-                        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=250&fit=crop" alt="Academy">
-                        <div class="investment-badge roi">ROI: 16%</div>
-                    </div>
-                    <div class="investment-info">
-                        <h3>East Africa Football Academy</h3>
-                        <p class="investment-location"><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</p>
-                        <div class="investment-details">
-                            <span><strong>Investment Required:</strong> $1,200,000</span>
-                            <span><strong>Expected ROI:</strong> 16% per annum</span>
-                            <span><strong>Risk Level:</strong> <span class="risk-low">Low</span></span>
-                            <span><strong>Timeline:</strong> 24 months</span>
-                        </div>
-                        <p class="investment-description">World-class football training academy with residential facilities for 200 young athletes.</p>
-                        <button class="btn btn-secondary btn-sm" onclick="openInvestmentDetails('Football Academy', 1200000, 16)">View Details</button>
-                    </div>
-                </div>
-
-                <!-- Investment 5 -->
-                <div class="investment-card" data-category="Conference Centers">
-                    <div class="investment-image">
-                        <img src="https://images.unsplash.com/photo-1540575467063-178f50002cbc?w=400&h=250&fit=crop" alt="Conference">
-                        <div class="investment-badge roi">ROI: 20%</div>
-                    </div>
-                    <div class="investment-info">
-                        <h3>International Conference & Exhibition Center</h3>
-                        <p class="investment-location"><i class="fas fa-map-marker-alt"></i> Dar es Salaam, Tanzania</p>
-                        <div class="investment-details">
-                            <span><strong>Investment Required:</strong> $3,500,000</span>
-                            <span><strong>Expected ROI:</strong> 20% per annum</span>
-                            <span><strong>Risk Level:</strong> <span class="risk-medium">Medium</span></span>
-                            <span><strong>Timeline:</strong> 42 months</span>
-                        </div>
-                        <p class="investment-description">50,000 sqm facility for conferences, exhibitions, and large-scale events with hotel integration.</p>
-                        <button class="btn btn-secondary btn-sm" onclick="openInvestmentDetails('Conference Center', 3500000, 20)">View Details</button>
-                    </div>
-                </div>
-
-                <!-- Investment 6 -->
-                <div class="investment-card" data-category="Transportation Services">
-                    <div class="investment-image">
-                        <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=400&h=250&fit=crop" alt="Transport">
-                        <div class="investment-badge roi">ROI: 14%</div>
-                    </div>
-                    <div class="investment-info">
-                        <h3>Tourism Transportation Fleet</h3>
-                        <p class="investment-location"><i class="fas fa-map-marker-alt"></i> Multi-city, East Africa</p>
-                        <div class="investment-details">
-                            <span><strong>Investment Required:</strong> $800,000</span>
-                            <span><strong>Expected ROI:</strong> 14% per annum</span>
-                            <span><strong>Risk Level:</strong> <span class="risk-low">Low</span></span>
-                            <span><strong>Timeline:</strong> 20 months</span>
-                        </div>
-                        <p class="investment-description">Fleet of luxury safari vehicles, coaches, and transportation management for tourism sector.</p>
-                        <button class="btn btn-secondary btn-sm" onclick="openInvestmentDetails('Transport Fleet', 800000, 14)">View Details</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Investor Registration -->
-            <div class="investor-section">
-                <h3>Become an Investor</h3>
-                <button class="btn btn-primary" onclick="openInvestorForm()">Register Now</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Marathon & Sports Activities Section -->
-    <section id="marathon" class="marathon-section">
-        <div class="container">
-            <h2 class="section-title">Marathon & Sports Activities</h2>
-            <p class="section-subtitle">Participate in thrilling sporting events and outdoor adventures across East Africa</p>
-            
-            <!-- Activity Filter -->
-            <div class="activity-filters">
-                <input type="text" id="activity-search" placeholder="Search events..." class="filter-search" onkeyup="filterActivities()">
-                <select id="activity-filter" onchange="filterActivities()" class="filter-select">
-                    <option value="">All Activities</option>
-                    <option value="Marathon">Marathons</option>
-                    <option value="Cycling">Cycling Tours</option>
-                    <option value="Hiking">Hiking Expeditions</option>
-                    <option value="Climbing">Mountain Climbing</option>
-                    <option value="Beach">Beach Sports</option>
-                    <option value="Football">Football Events</option>
-                    <option value="Cultural">Cultural Festivals</option>
-                    <option value="Conference">Conferences</option>
-                    <option value="Photography">Photography Tours</option>
-                </select>
-            </div>
-
-            <!-- Activity Events Grid -->
-            <div class="events-grid">
-                <!-- Event 1: Marathon -->
-                <div class="event-card" data-type="Marathon">
-                    <div class="event-image">
-                        <img src="https://images.unsplash.com/photo-1552674605-5defe6aa44bb?w=400&h=250&fit=crop" alt="Marathon">
-                        <div class="event-badge">Marathon</div>
-                    </div>
-                    <div class="event-info">
-                        <h3>Kilimanjaro Marathon Challenge</h3>
-                        <div class="event-details">
-                            <span><i class="fas fa-calendar-alt"></i> June 15-17, 2026</span>
-                            <span><i class="fas fa-map-marker-alt"></i> Mount Kilimanjaro, Tanzania</span>
-                            <span><i class="fas fa-users"></i> 2,500 Participants</span>
-                            <span><i class="fas fa-tag"></i> From $150</span>
-                        </div>
-                        <p class="event-description">Experience the legendary half and full marathon at the foot of Africa's highest peak with scenic views.</p>
-                        <div class="event-categories">
-                            <span>5 KM</span>
-                            <span>10 KM</span>
-                            <span>21 KM</span>
-                            <span>42 KM</span>
-                        </div>
-                        <button class="btn btn-primary btn-sm" onclick="openActivityRegistration('Kilimanjaro Marathon', 150)">Register Now</button>
-                    </div>
-                </div>
-
-                <!-- Event 2: Zanzibar Marathon -->
-                <div class="event-card" data-type="Marathon">
-                    <div class="event-image">
-                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=250&fit=crop" alt="Beach Marathon">
-                        <div class="event-badge">Marathon</div>
-                    </div>
-                    <div class="event-info">
-                        <h3>Zanzibar International Marathon</h3>
-                        <div class="event-details">
-                            <span><i class="fas fa-calendar-alt"></i> July 8-9, 2026</span>
-                            <span><i class="fas fa-map-marker-alt"></i> Zanzibar, Tanzania</span>
-                            <span><i class="fas fa-users"></i> 1,800 Participants</span>
-                            <span><i class="fas fa-tag"></i> From $120</span>
-                        </div>
-                        <p class="event-description">Run along pristine beaches of Zanzibar with stunning ocean views and tropical atmosphere.</p>
-                        <div class="event-categories">
-                            <span>5 KM</span>
-                            <span>10 KM</span>
-                            <span>21 KM</span>
-                        </div>
-                        <button class="btn btn-primary btn-sm" onclick="openActivityRegistration('Zanzibar Marathon', 120)">Register Now</button>
-                    </div>
-                </div>
-
-                <!-- Event 3: Cycling -->
-                <div class="event-card" data-type="Cycling">
-                    <div class="event-image">
-                        <img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=400&h=250&fit=crop" alt="Cycling">
-                        <div class="event-badge">Adventure</div>
-                    </div>
-                    <div class="event-info">
-                        <h3>East Africa Cycling Tour</h3>
-                        <div class="event-details">
-                            <span><i class="fas fa-calendar-alt"></i> August 12-19, 2026</span>
-                            <span><i class="fas fa-map-marker-alt"></i> Kenya & Tanzania</span>
-                            <span><i class="fas fa-users"></i> 500 Participants</span>
-                            <span><i class="fas fa-tag"></i> From $890</span>
-                        </div>
-                        <p class="event-description">7-day cycling expedition through Kenya and Tanzania with local guides and luxury accommodation.</p>
-                        <div class="event-categories">
-                            <span>50 KM/Day</span>
-                            <span>Professional</span>
-                            <span>All Levels</span>
-                        </div>
-                        <button class="btn btn-primary btn-sm" onclick="openActivityRegistration('Cycling Tour', 890)">Register Now</button>
-                    </div>
-                </div>
-
-                <!-- Event 4: Mountain Climbing -->
-                <div class="event-card" data-type="Climbing">
-                    <div class="event-image">
-                        <img src="https://images.unsplash.com/photo-1522868261867-96ec82872640?w=400&h=250&fit=crop" alt="Climbing">
-                        <div class="event-badge">Challenge</div>
-                    </div>
-                    <div class="event-info">
-                        <h3>Mount Kenya Expedition</h3>
-                        <div class="event-details">
-                            <span><i class="fas fa-calendar-alt"></i> September 3-8, 2026</span>
-                            <span><i class="fas fa-map-marker-alt"></i> Mount Kenya, Kenya</span>
-                            <span><i class="fas fa-users"></i> 350 Participants</span>
-                            <span><i class="fas fa-tag"></i> From $1,200</span>
-                        </div>
-                        <p class="event-description">Technical mountain climbing expedition to Kenya's second-highest peak with expert guides.</p>
-                        <div class="event-categories">
-                            <span>5,199m</span>
-                            <span>6 Days</span>
-                            <span>Expert</span>
-                        </div>
-                        <button class="btn btn-primary btn-sm" onclick="openActivityRegistration('Mountain Kenya Expedition', 1200)">Register Now</button>
-                    </div>
-                </div>
-
-                <!-- Event 5: Football Festival -->
-                <div class="event-card" data-type="Football">
-                    <div class="event-image">
-                        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=250&fit=crop" alt="Football">
-                        <div class="event-badge">Sports</div>
-                    </div>
-                    <div class="event-info">
-                        <h3>East Africa Football Fan Festival</h3>
-                        <div class="event-details">
-                            <span><i class="fas fa-calendar-alt"></i> October 1-7, 2026</span>
-                            <span><i class="fas fa-map-marker-alt"></i> Multiple Venues, East Africa</span>
-                            <span><i class="fas fa-users"></i> 5,000+ Participants</span>
-                            <span><i class="fas fa-tag"></i> From $200</span>
-                        </div>
-                        <p class="event-description">Week-long football festival with matches, training workshops, and networking with professional players.</p>
-                        <div class="event-categories">
-                            <span>Amateurs</span>
-                            <span>Youth</span>
-                            <span>Professional</span>
-                        </div>
-                        <button class="btn btn-primary btn-sm" onclick="openActivityRegistration('Football Festival', 200)">Register Now</button>
-                    </div>
-                </div>
-
-                <!-- Event 6: Cultural Festival -->
-                <div class="event-card" data-type="Cultural">
-                    <div class="event-image">
-                        <img src="https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=400&h=250&fit=crop" alt="Cultural">
-                        <div class="event-badge">Culture</div>
-                    </div>
-                    <div class="event-info">
-                        <h3>East Africa Cultural Expo</h3>
-                        <div class="event-details">
-                            <span><i class="fas fa-calendar-alt"></i> November 5-12, 2026</span>
-                            <span><i class="fas fa-map-marker-alt"></i> Nairobi Convention Center</span>
-                            <span><i class="fas fa-users"></i> 8,000+ Participants</span>
-                            <span><i class="fas fa-tag"></i> From $30</span>
-                        </div>
-                        <p class="event-description">Experience diverse cultures, traditional crafts, music, and cuisine from across East Africa.</p>
-                        <div class="event-categories">
-                            <span>Family</span>
-                            <span>Cultural</span>
-                            <span>Educational</span>
-                        </div>
-                        <button class="btn btn-primary btn-sm" onclick="openActivityRegistration('Cultural Expo', 30)">Register Now</button>
-                    </div>
-                </div>
-
-                <!-- Event 7: Photography Tour -->
-                <div class="event-card" data-type="Photography">
-                    <div class="event-image">
-                        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=400&h=250&fit=crop" alt="Photography">
-                        <div class="event-badge">Tour</div>
-                    </div>
-                    <div class="event-info">
-                        <h3>Wildlife Photography Masterclass</h3>
-                        <div class="event-details">
-                            <span><i class="fas fa-calendar-alt"></i> December 1-8, 2026</span>
-                            <span><i class="fas fa-map-marker-alt"></i> Serengeti & Ngorongoro</span>
-                            <span><i class="fas fa-users"></i> 100 Participants</span>
-                            <span><i class="fas fa-tag"></i> From $2,500</span>
-                        </div>
-                        <p class="event-description">Professional wildlife photography course led by renowned wildlife photographers with hands-on training.</p>
-                        <div class="event-categories">
-                            <span>Professional</span>
-                            <span>Advanced</span>
-                            <span>8 Days</span>
-                        </div>
-                        <button class="btn btn-primary btn-sm" onclick="openActivityRegistration('Photography Masterclass', 2500)">Register Now</button>
-                    </div>
-                </div>
-
-                <!-- Event 8: Beach Sports -->
-                <div class="event-card" data-type="Beach">
-                    <div class="event-image">
-                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=250&fit=crop" alt="Beach">
-                        <div class="event-badge">Sports</div>
-                    </div>
-                    <div class="event-info">
-                        <h3>Zanzibar Beach Sports Championship</h3>
-                        <div class="event-details">
-                            <span><i class="fas fa-calendar-alt"></i> November 15-22, 2026</span>
-                            <span><i class="fas fa-map-marker-alt"></i> Zanzibar, Tanzania</span>
-                            <span><i class="fas fa-users"></i> 1,200 Participants</span>
-                            <span><i class="fas fa-tag"></i> From $80</span>
-                        </div>
-                        <p class="event-description">International beach sports competition featuring volleyball, football, running, and water sports.</p>
-                        <div class="event-categories">
-                            <span>Volleyball</span>
-                            <span>Football</span>
-                            <span>Water Sports</span>
-                        </div>
-                        <button class="btn btn-primary btn-sm" onclick="openActivityRegistration('Beach Championship', 80)">Register Now</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Dashboard Statistics Section -->
-    <section class="dashboard-stats-section">
-        <div class="container">
-            <h2 class="section-title">Platform Performance Dashboard</h2>
-            <div class="dashboard-grid">
-                <div class="dashboard-card">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-user-tie"></i>
-                    </div>
-                    <div class="stat-content">
-                        <div class="stat-number" data-target="1250">0</div>
-                        <span class="stat-label">Active Investors</span>
-                    </div>
-                </div>
-                <div class="dashboard-card">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-project-diagram"></i>
-                    </div>
-                    <div class="stat-content">
-                        <div class="stat-number" data-target="42">0</div>
-                        <span class="stat-label">Investment Projects</span>
-                    </div>
-                </div>
-                <div class="dashboard-card">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-running"></i>
-                    </div>
-                    <div class="stat-content">
-                        <div class="stat-number" data-target="15000">0</div>
-                        <span class="stat-label">Marathon Participants</span>
-                    </div>
-                </div>
-                <div class="dashboard-card">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-calendar-check"></i>
-                    </div>
-                    <div class="stat-content">
-                        <div class="stat-number" data-target="85">0</div>
-                        <span class="stat-label">Upcoming Events</span>
-                    </div>
-                </div>
-                <div class="dashboard-card">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <div class="stat-content">
-                        <div class="stat-number" data-target="35000">0</div>
-                        <span class="stat-label">Active Users</span>
-                    </div>
-                </div>
-                <div class="dashboard-card">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-dollar-sign"></i>
-                    </div>
-                    <div class="stat-content">
-                        <div class="stat-number" data-target="125">0</div>
-                        <span class="stat-label">Million $ Investment Value</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Custom Trip Planner Section -->
-    <section class="trip-planner-section">
-        <div class="container">
-            <h2 class="section-title">Create Your Custom Trip</h2>
-            <div class="trip-planner-wrapper">
-                <div class="trip-planner-form">
-                    <div class="form-group">
-                        <label for="destination-select">Select Destination:</label>
-                        <select id="destination-select" onchange="updateTripSummary()">
-                            <option value="">Choose a destination...</option>
-                            <option value="Zanzibar">Zanzibar - $899</option>
-                            <option value="Serengeti">Serengeti - $1,299</option>
-                            <option value="Ngorongoro">Ngorongoro - $699</option>
-                            <option value="Kilimanjaro">Mount Kilimanjaro - $1,899</option>
-                            <option value="Nairobi">Nairobi - $599</option>
-                            <option value="Kigali">Kigali - $749</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="match-select">Select Football Match:</label>
-                        <select id="match-select" onchange="updateTripSummary()">
-                            <option value="">No match included</option>
-                            <option value="Tanzania vs Kenya">Tanzania vs Kenya - $599</option>
-                            <option value="Uganda vs Rwanda">Uganda vs Rwanda - $549</option>
-                            <option value="AFCON Opening">AFCON 2027 Opening - $1,299</option>
-                            <option value="AFCON Final">AFCON 2027 Final - $1,999</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="hotel-select">Select Hotel:</label>
-                        <select id="hotel-select" onchange="updateTripSummary()">
-                            <option value="">Basic Accommodation</option>
-                            <option value="Serengeti Safari Lodge">Serengeti Safari Lodge - $450/night</option>
-                            <option value="Zanzibar Beach Resort">Zanzibar Beach Resort - $350/night</option>
-                            <option value="Nairobi Luxury Hotel">Nairobi Luxury Hotel - $300/night</option>
-                            <option value="Kigali Boutique Hotel">Kigali Boutique Hotel - $200/night</option>
-                        </select>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="travelers-select">Number of Travelers:</label>
-                            <input type="number" id="travelers-select" min="1" max="20" value="1" onchange="updateTripSummary()">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="nights-select">Number of Nights:</label>
-                            <input type="number" id="nights-select" min="1" max="30" value="3" onchange="updateTripSummary()">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="travel-date">Travel Date:</label>
-                        <input type="date" id="travel-date" onchange="updateTripSummary()">
-                    </div>
-
-                    <button class="btn btn-primary btn-block" onclick="bookCustomTrip()">Book Custom Trip</button>
-                </div>
-
-                <!-- Trip Summary -->
-                <div class="trip-summary">
-                    <h3>Trip Summary</h3>
-                    <div id="trip-summary-content">
-                        <p class="empty-state">Select options to see your trip summary</p>
-                    </div>
-                    <div class="trip-total">
-                        <span>Total Cost:</span>
-                        <span class="total-price" id="total-price">$0</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section class="gallery-section">
-        <div class="container">
-            <h2 class="section-title">Gallery</h2>
-            <div class="gallery-grid">
-                <!-- Gallery images -->
-                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800')">
-                    <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=300&h=300&fit=crop" alt="Safari">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-search-plus"></i>
-                    </div>
-                </div>
-
-                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800')">
-                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&h=300&fit=crop" alt="Beach">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-search-plus"></i>
-                    </div>
-                </div>
-
-                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800')">
-                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=300&h=300&fit=crop" alt="Football">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-search-plus"></i>
-                    </div>
-                </div>
-
-                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1570129477492-45a003537e1b?w=800')">
-                    <img src="https://images.unsplash.com/photo-1570129477492-45a003537e1b?w=300&h=300&fit=crop" alt="Hotel">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-search-plus"></i>
-                    </div>
-                </div>
-
-                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1522868261867-96ec82872640?w=800')">
-                    <img src="https://images.unsplash.com/photo-1522868261867-96ec82872640?w=300&h=300&fit=crop" alt="Mountain">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-search-plus"></i>
-                    </div>
-                </div>
-
-                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1539116307769-e7a0d2a07a5f?w=800')">
-                    <img src="https://images.unsplash.com/photo-1539116307769-e7a0d2a07a5f?w=300&h=300&fit=crop" alt="Island">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-search-plus"></i>
-                    </div>
-                </div>
-
-                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1489749798305-4fea3ba63d60?w=800')">
-                    <img src="https://images.unsplash.com/photo-1489749798305-4fea3ba63d60?w=300&h=300&fit=crop" alt="Crater">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-search-plus"></i>
-                    </div>
-                </div>
-
-                <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800')">
-                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=300&h=300&fit=crop" alt="Culture">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-search-plus"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section class="testimonials-section">
-        <div class="container">
-            <h2 class="section-title">What Our Travelers Say</h2>
-            <div class="testimonials-carousel">
-                <div class="testimonial-card active">
-                    <div class="testimonial-header">
-                        <img src="https://i.pravatar.cc/150?img=1" alt="Sarah Johnson">
-                        <div>
-                            <h4>Sarah Johnson</h4>
-                            <p>From USA</p>
-                        </div>
-                    </div>
-                    <div class="testimonial-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-text">"The Serengeti Safari package was absolutely incredible! The wildlife encounters and professional guides made it unforgettable. Highly recommend Prestiva Tour!"</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-header">
-                        <img src="https://i.pravatar.cc/150?img=2" alt="James Smith">
-                        <div>
-                            <h4>James Smith</h4>
-                            <p>From UK</p>
-                        </div>
-                    </div>
-                    <div class="testimonial-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-text">"Attended AFCON with Prestiva Tour and it was the best football experience of my life. VIP treatment, amazing hotels, and premium match tickets!"</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-header">
-                        <img src="https://i.pravatar.cc/150?img=3" alt="Maria Garcia">
-                        <div>
-                            <h4>Maria Garcia</h4>
-                            <p>From Spain</p>
-                        </div>
-                    </div>
-                    <div class="testimonial-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-text">"Zanzibar Beach Holiday was paradise! Beautiful beaches, luxurious accommodations, and exceptional customer service. Will definitely book again!"</p>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-header">
-                        <img src="https://i.pravatar.cc/150?img=4" alt="Ahmed Hassan">
-                        <div>
-                            <h4>Ahmed Hassan</h4>
-                            <p>From Egypt</p>
-                        </div>
-                    </div>
-                    <div class="testimonial-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-text">"Climbing Kilimanjaro with Prestiva Tour was the adventure of a lifetime. Expert guides, proper acclimatization, and stunning views. 10/10!"</p>
-                </div>
-            </div>
-            <div class="carousel-controls">
-                <button class="carousel-btn prev" onclick="prevTestimonial()">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="carousel-btn next" onclick="nextTestimonial()">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-wrapper">
-                <!-- Contact Form -->
-                <div class="contact-form-wrapper">
-                    <form id="contact-form" class="contact-form" onsubmit="submitContactForm(event)">
-                        <div class="form-group">
-                            <label for="name">Full Name *</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Email Address *</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="phone">Phone Number *</label>
-                            <input type="tel" id="phone" name="phone" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="subject">Subject *</label>
-                            <input type="text" id="subject" name="subject" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Message *</label>
-                            <textarea id="message" name="message" rows="5" required></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
-                    </form>
-                </div>
-
-                <!-- Contact Info -->
-                <div class="contact-info-wrapper">
-                    <div class="contact-info-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <h3>Address</h3>
-                        <p>123 Tourism Street<br>Dar es Salaam, Tanzania</p>
-                    </div>
-
-                    <div class="contact-info-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <h3>Phone</h3>
-                        <p>+255 (123) 456-7890<br>+255 (123) 987-6543</p>
-                    </div>
-
-                    <div class="contact-info-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <h3>Email</h3>
-                        <p>info@royaltoureastafrica.com<br>bookings@royaltoureastafrica.com</p>
-                    </div>
-
-                    <div class="contact-info-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-clock"></i>
-                        </div>
-                        <h3>Working Hours</h3>
-                        <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday & Sunday: 10:00 AM - 4:00 PM</p>
-                    </div>
-
-                    <!-- Social Media -->
-                    <div class="social-links">
-                        <a href="#" class="social-link" title="Facebook">
-                            <i class="fab fa-facebook"></i>
-                        </a>
-                        <a href="#" class="social-link" title="Twitter">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="#" class="social-link" title="Instagram">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="#" class="social-link" title="LinkedIn">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="#" class="social-link" title="WhatsApp">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Google Maps Placeholder -->
-            <div class="map-container">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.0846641948305!2d39.20013!3d-6.80747!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4d5e5c5e5e5d%3A0x5c5e5e5e5e5e5e5e!2sDar%20es%20Salaam%2C%20Tanzania!5e0!3m2!1sen!2stz!4v" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <!-- Company Info -->
-                <div class="footer-section">
-                    <h4>About Prestiva Tour</h4>
-                    <p>Premium tourism and sports tourism packages for unforgettable East African adventures. Experience world-class football events and breathtaking destinations.</p>
-                </div>
-
-                <!-- Quick Links -->
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#tours">Tours & Packages</a></li>
-                        <li><a href="#football">Football Events</a></li>
-                        <li><a href="#hotels">Accommodation</a></li>
-                        <li><a href="#contact">Contact Us</a></li>
-                    </ul>
-                </div>
-
-                <!-- Popular Destinations -->
-                <div class="footer-section">
-                    <h4>Popular Destinations</h4>
-                    <ul>
-                        <li><a href="#">Serengeti Safari</a></li>
-                        <li><a href="#">Zanzibar Beach</a></li>
-                        <li><a href="#">Mount Kilimanjaro</a></li>
-                        <li><a href="#">Nairobi City</a></li>
-                    </ul>
-                </div>
-
-                <!-- Newsletter -->
-                <div class="footer-section">
-                    <h4>Newsletter</h4>
-                    <p>Subscribe to get special offers and travel tips</p>
-                    <div class="newsletter-form">
-                        <input type="email" placeholder="Your email" id="newsletter-email">
-                        <button onclick="subscribeNewsletter()">
-                            <i class="fas fa-send"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2024 Prestiva Tour East Africa. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Investment Details Modal -->
-    <div id="investment-modal" class="modal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeInvestmentModal()">
-                <i class="fas fa-times"></i>
-            </button>
-            <h2>Investment Opportunity Details</h2>
-            
-            <div class="investment-modal-body">
-                <div id="investment-modal-content"></div>
-                <button class="btn btn-primary" onclick="openInvestorRegistration()">Invest Now</button>
-                <button class="btn btn-secondary" onclick="downloadProspectus()">Download Prospectus</button>
-            </div>
-        </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu__backdrop" data-close-menu></div>
+  <aside class="mobile-menu__panel">
+    <button class="pill-btn" style="border-color:rgb(255 255 255 / .2);width:100%;height:50px;margin-bottom:16px" data-open-search><i class="fas fa-magnifying-glass"></i> Search destinations, events, hotels…</button>
+    <nav aria-label="Mobile"><ol>
+      <li><a href="#home">Home</a></li><li><a href="#destinations">Destinations</a></li><li><a href="#packages">Tour packages</a></li>
+      <li><a href="#football">Football packages</a></li><li><a href="#miss-world">Miss World 2027</a></li><li><a href="#hotels">Hotels</a></li>
+      <li><a href="#transport">Transport</a></li><li><a href="#investments">Investment hub</a></li><li><a href="#sports">Marathon &amp; sports</a></li>
+      <li><a href="#trip-builder">Trip builder</a></li><li><a href="#contact">Contact</a></li>
+    </ol></nav>
+    <div class="mobile-menu__foot">
+      <div class="mobile-menu__prefs">
+        <select id="m-lang" aria-label="Language"><option value="en">English</option><option value="sw">Kiswahili</option><option value="fr">Français</option></select>
+        <select id="m-cur" aria-label="Currency"><option>USD</option><option>TZS</option><option>EUR</option><option>GBP</option><option>KES</option></select>
+      </div>
+      <button class="btn btn--brand btn--lg btn--block" data-book>Book Now</button>
+      <button class="btn btn--glass btn--lg btn--block m-theme" id="m-theme"><i class="fas fa-circle-half-stroke"></i> Toggle dark mode</button>
     </div>
+  </aside>
+</div>
 
-    <!-- Investor Registration Modal -->
-    <div id="investor-form-modal" class="modal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeInvestorForm()">
-                <i class="fas fa-times"></i>
-            </button>
-            <h2>Investor Registration</h2>
-            
-            <form id="investor-form" onsubmit="submitInvestorForm(event)">
-                <div class="form-group">
-                    <label for="investor-name">Full Name *</label>
-                    <input type="text" id="investor-name" required>
-                </div>
+<main id="main">
 
-                <div class="form-group">
-                    <label for="investor-email">Email Address *</label>
-                    <input type="email" id="investor-email" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="investor-phone">Phone Number *</label>
-                    <input type="tel" id="investor-phone" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="investor-country">Country *</label>
-                    <input type="text" id="investor-country" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="investor-company">Company Name</label>
-                    <input type="text" id="investor-company">
-                </div>
-
-                <div class="form-group">
-                    <label for="investor-investment">Investment Amount ($) *</label>
-                    <input type="number" id="investor-investment" min="100000" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="investor-interests">Investment Interests *</label>
-                    <select id="investor-interests" required>
-                        <option value="">Select category...</option>
-                        <option value="Hotel & Resort Development">Hotel & Resort Development</option>
-                        <option value="Eco-Tourism Projects">Eco-Tourism Projects</option>
-                        <option value="Safari Camps & Lodges">Safari Camps & Lodges</option>
-                        <option value="Sports Infrastructure">Sports Infrastructure Development</option>
-                        <option value="Football Academies">Football Academies</option>
-                        <option value="Stadium Partnerships">Stadium Partnerships</option>
-                        <option value="Transportation Services">Tourism Transportation Services</option>
-                        <option value="Holiday Homes">Holiday Homes & Real Estate</option>
-                        <option value="Conference Centers">Conference & Exhibition Centers</option>
-                        <option value="Beach Resorts">Beach Resort Developments</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-block">Register as Investor</button>
-            </form>
+<!-- ================================================================ HERO -->
+<section class="hero" id="home" aria-roledescription="carousel" aria-label="Prestiva highlights">
+  <div class="hero__slides" id="hero-slides"></div>
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <div class="container hero__content">
+    <p class="hero__brand">PRESTIVA</p>
+    <h1 id="hero-title"><span class="word">Explore</span> <span class="word">East</span> <span class="word">Africa.</span> <span class="word accent">Experience</span> <span class="word accent">World-Class</span> <span class="word accent">Events.</span></h1>
+    <p class="hero__text" data-i18n="heroText">Discover destinations, book unforgettable experiences, access world-class events and explore business opportunities across Tanzania and East Africa.</p>
+    <div class="hero__ctas">
+      <a href="#destinations" class="btn btn--brand btn--lg"><span data-i18n="cta1">Explore Destinations</span> <i class="fas fa-arrow-right"></i></a>
+      <a href="#football" class="btn btn--glass btn--lg" data-i18n="cta2">Football Packages</a>
+      <a href="#trip-builder" class="btn btn--glass btn--lg" data-i18n="cta3">Plan Your Trip</a>
+    </div>
+    <aside class="hero__card" aria-label="Featured">
+      <small>Featured event travel</small>
+      <b>AFCON 2027 fan travel planning</b>
+      <p><i class="far fa-calendar"></i> Jun – Jul 2027 · dates TBC</p>
+      <a href="#football">See match packages <i class="fas fa-arrow-right"></i></a>
+    </aside>
+  </div>
+  <div class="container">
+    <div class="hero__meta">
+      <p class="hero__caption" aria-live="polite"><i class="fas fa-location-dot"></i><span id="hero-caption">Serengeti National Park</span></p>
+      <div class="hero__controls">
+        <div class="hero__dots" id="hero-dots" role="tablist" aria-label="Choose slide"></div>
+        <button class="hero__pause" id="hero-pause" aria-label="Pause slideshow"><i class="fas fa-pause"></i></button>
+      </div>
+    </div>
+    <form class="search-panel" id="search-panel" aria-label="Search trips">
+      <div class="search-tabs" role="tablist">
+        <button type="button" class="search-tab" role="tab" aria-selected="true" data-target="packages"><i class="fas fa-compass"></i>Tours</button>
+        <button type="button" class="search-tab" role="tab" aria-selected="false" data-target="football"><i class="fas fa-futbol"></i>Football</button>
+        <button type="button" class="search-tab" role="tab" aria-selected="false" data-target="hotels"><i class="fas fa-bed"></i>Hotels</button>
+        <button type="button" class="search-tab" role="tab" aria-selected="false" data-target="sports"><i class="fas fa-person-running"></i>Sports events</button>
+        <button type="button" class="search-tab" role="tab" aria-selected="false" data-target="transport"><i class="fas fa-car-side"></i>Transport</button>
+      </div>
+      <div class="search-fields">
+        <div class="search-field"><label for="s-dest"><i class="fas fa-location-dot"></i>Destination</label><select id="s-dest"></select></div>
+        <div class="search-field"><label for="s-type"><i class="fas fa-wand-magic-sparkles"></i>Experience</label>
+          <select id="s-type"><option>Any experience</option><option>Safari</option><option>Beach</option><option>Mountain</option><option>Football</option><option>Culture</option></select></div>
+        <div class="search-field"><label for="s-from"><i class="far fa-calendar"></i>Check-in</label><input type="date" id="s-from"></div>
+        <div class="search-field"><label for="s-to"><i class="far fa-calendar"></i>Check-out</label><input type="date" id="s-to"></div>
+        <div class="search-field"><label><i class="fas fa-user-group"></i>Guests</label>
+          <button type="button" class="guests-toggle" id="guests-toggle" aria-expanded="false">2 adults</button>
+          <div class="guests-pop" id="guests-pop">
+            <div class="stepper"><span>Adults</span><div><button type="button" data-step="adults" data-d="-1" aria-label="Fewer adults">−</button><b id="g-adults">2</b><button type="button" data-step="adults" data-d="1" aria-label="More adults">+</button></div></div>
+            <div class="stepper"><span>Children</span><div><button type="button" data-step="children" data-d="-1" aria-label="Fewer children">−</button><b id="g-children">0</b><button type="button" data-step="children" data-d="1" aria-label="More children">+</button></div></div>
+            <button type="button" class="btn btn--sm btn--block" id="guests-done" style="margin-top:8px">Done</button>
+          </div>
         </div>
+        <button type="submit" class="btn btn--brand search-submit"><i class="fas fa-magnifying-glass"></i> Search</button>
+      </div>
+    </form>
+  </div>
+</section>
+<div class="hero-spacer" aria-hidden="true"></div>
+
+<!-- ================================================================ STATS -->
+<section class="stats-band" aria-label="Prestiva by numbers">
+  <div class="container">
+    <div class="stats-grid" id="stats-grid"></div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div><div class="marquee__track" id="marquee-2"></div></div>
+</section>
+
+<!-- ================================================================ DESTINATIONS -->
+<section class="section" id="destinations">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Featured destinations</span>
+        <h2 class="section-title">From the Serengeti to the spice islands</h2>
+        <p class="section-lead">Iconic parks, islands, mountains and cities. Tap a destination for highlights, best time to visit and trips.</p>
+      </div>
+      <div class="chips" id="dest-filters" role="group" aria-label="Filter destinations"></div>
     </div>
+    <div class="dest-grid" id="dest-grid"></div>
+  </div>
+</section>
 
-    <!-- Activity Registration Modal -->
-    <div id="activity-registration-modal" class="modal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeActivityRegistration()">
-                <i class="fas fa-times"></i>
-            </button>
-            <h2>Event Registration</h2>
-            
-            <div class="activity-modal-info">
-                <span id="event-name-display">Event Name</span>
-                <span id="event-fee-display" class="event-fee">$0</span>
-            </div>
+<!-- ================================================================ PACKAGES -->
+<section class="section section--surface" id="packages">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Popular tourism packages</span>
+        <h2 class="section-title">Curated journeys, one simple booking</h2>
+        <p class="section-lead">Accommodation, transport, guides and park fees bundled at one price. Eligible packages can be paid in monthly instalments.</p>
+      </div>
+      <div class="filters-row" style="margin:0">
+        <select class="input select-inline" id="pkg-sort" aria-label="Sort packages"><option value="popular">Most popular</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="days">Duration</option></select>
+      </div>
+    </div>
+    <div class="grid grid-3" id="package-grid"></div>
+  </div>
+</section>
 
-            <form id="activity-form" onsubmit="submitActivityRegistration(event)">
-                <div class="form-group">
-                    <label for="participant-name">Full Name *</label>
-                    <input type="text" id="participant-name" required>
-                </div>
+<!-- ================================================================ FOOTBALL -->
+<section class="section" id="football">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Football match packages</span>
+        <h2 class="section-title">Follow the beautiful game across East Africa</h2>
+        <p class="section-lead">Match-day travel with hotel stays, transfers and fan experiences. Choose your comfort level on every package.</p>
+      </div>
+      <div class="chips" id="match-filters" role="group" aria-label="Filter matches"></div>
+    </div>
+    <div class="grid grid-4" id="match-grid"></div>
+    <p class="notice"><i class="fas fa-circle-info"></i><span>Illustrative listings. Fixtures and dates are subject to official confirmation. Prestiva arranges travel and hospitality; match tickets are only included where we are authorised. Otherwise we link you to the official seller. Not affiliated with CAF.</span></p>
+  </div>
+</section>
 
-                <div class="form-group">
-                    <label for="participant-email">Email Address *</label>
-                    <input type="email" id="participant-email" required>
-                </div>
+<!-- ================================================================ MISS WORLD -->
+<section class="section mw-section" id="miss-world">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <div>
+        <span class="eyebrow">Miss World 2027 experience</span>
+        <h2 class="section-title">An evening of glamour, culture and celebration</h2>
+        <p class="section-lead">Premium hospitality packages for guests travelling for the pageant season, from VVIP tables to general admission travel bundles.</p>
+      </div>
+    </div>
+    <div class="tier-grid" id="tier-grid"></div>
+    <p class="notice"><i class="fas fa-circle-info"></i><span>Illustrative package concepts. Not affiliated with or endorsed by the Miss World Organization. Event dates, venue and seating are subject to official announcement, and seating is only sold where Prestiva is an authorised partner.</span></p>
+  </div>
+</section>
 
-                <div class="form-group">
-                    <label for="participant-phone">Phone Number *</label>
-                    <input type="tel" id="participant-phone" required>
-                </div>
+<!-- ================================================================ HOTELS -->
+<section class="section section--surface" id="hotels">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Premium hotel selection</span>
+        <h2 class="section-title">Stay somewhere extraordinary</h2>
+        <p class="section-lead">Safari lodges, beach resorts, city hotels and serviced apartments, each reviewed before listing.</p>
+      </div>
+    </div>
+    <div class="filters-row">
+      <label class="search-inline"><i class="fas fa-magnifying-glass"></i><input class="input" id="hotel-search" placeholder="Search hotels or locations…" aria-label="Search hotels"></label>
+      <div class="chips" id="hotel-filters" role="group" aria-label="Hotel type"></div>
+      <label class="chip" style="gap:10px"><span id="hotel-price-label">Max $500</span><input type="range" id="hotel-price" min="100" max="500" step="10" value="500" style="width:110px" aria-label="Maximum price per night"></label>
+    </div>
+    <div class="grid grid-4" id="hotel-grid"></div>
+  </div>
+</section>
 
-                <div class="form-group">
-                    <label for="participant-nationality">Nationality *</label>
-                    <input type="text" id="participant-nationality" required>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="participant-gender">Gender *</label>
-                        <select id="participant-gender" required>
-                            <option value="">Select gender...</option>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="participant-dob">Date of Birth *</label>
-                        <input type="date" id="participant-dob" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="emergency-contact">Emergency Contact *</label>
-                    <input type="text" id="emergency-contact" required>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="tshirt-size">T-Shirt Size *</label>
-                        <select id="tshirt-size" required>
-                            <option value="">Select size...</option>
-                            <option value="XS">Extra Small</option>
-                            <option value="S">Small</option>
-                            <option value="M">Medium</option>
-                            <option value="L">Large</option>
-                            <option value="XL">Extra Large</option>
-                            <option value="XXL">2X Large</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="race-category">Race Category *</label>
-                        <select id="race-category" required>
-                            <option value="">Select category...</option>
-                            <option value="5 KM">5 KM</option>
-                            <option value="10 KM">10 KM</option>
-                            <option value="21 KM">21 KM Half Marathon</option>
-                            <option value="42 KM">42 KM Full Marathon</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="participants-count">Number of Participants *</label>
-                    <input type="number" id="participants-count" min="1" value="1" required>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-block">Complete Registration</button>
-            </form>
+<!-- ================================================================ TRANSPORT -->
+<section class="section" id="transport">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Transportation services</span>
+        <h2 class="section-title">Seamless from touchdown to take-off</h2>
+        <p class="section-lead">Licensed operators, professional drivers and fixed prices, from airport transfers to match-day shuttles.</p>
+      </div>
+    </div>
+    <div class="transport-layout">
+      <div class="grid grid-2" id="transport-grid"></div>
+      <aside class="quote-card reveal" aria-labelledby="quote-title">
+        <span class="eyebrow">Instant estimate</span>
+        <h3 id="quote-title">Airport transfer quote</h3>
+        <div style="display:grid;gap:14px;margin-top:20px">
+          <div class="field"><label for="q-airport">Arriving at</label><select id="q-airport" class="input"></select></div>
+          <div class="field"><span class="label" style="color:rgb(255 255 255 / .72)">Vehicle</span><div class="vehicle-grid" id="q-vehicles"></div></div>
+          <label class="check" style="color:rgb(255 255 255 / .8);justify-content:space-between;padding:12px 14px;border:1px solid rgb(255 255 255 / .15);border-radius:12px">Return journey <input type="checkbox" id="q-return"></label>
         </div>
-    </div>
-
-    <!-- Booking Modal -->
-    <div id="booking-modal" class="modal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeBookingModal()">
-                <i class="fas fa-times"></i>
-            </button>
-            <h2>Complete Your Booking</h2>
-            
-            <form id="booking-form" onsubmit="submitBooking(event)">
-                <div class="booking-package-info">
-                    <span id="package-name">Package Name</span>
-                    <span id="package-price">$0.00</span>
-                </div>
-
-                <div class="form-group">
-                    <label for="booking-name">Full Name *</label>
-                    <input type="text" id="booking-name" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="booking-email">Email Address *</label>
-                    <input type="email" id="booking-email" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="booking-phone">Phone Number *</label>
-                    <input type="tel" id="booking-phone" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="booking-guests">Number of Guests *</label>
-                    <input type="number" id="booking-guests" min="1" value="1" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="booking-date">Preferred Date *</label>
-                    <input type="date" id="booking-date" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="booking-notes">Special Requests</label>
-                    <textarea id="booking-notes" rows="3" placeholder="Any special requests or preferences?"></textarea>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
-            </form>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid rgb(255 255 255 / .12)">
+          <div><small style="color:rgb(255 255 255 / .6)">Indicative fixed price</small><div class="quote-price" id="q-price">$35</div></div>
+          <button class="btn btn--brand" id="q-book">Request</button>
         </div>
+      </aside>
     </div>
+  </div>
+</section>
 
-    <!-- Lightbox Gallery -->
-    <div id="lightbox" class="lightbox">
-        <button class="lightbox-close" onclick="closeLightbox()">
-            <i class="fas fa-times"></i>
-        </button>
-        <img id="lightbox-image" src="" alt="">
-        <button class="lightbox-nav prev" onclick="prevLightboxImage()">
-            <i class="fas fa-chevron-left"></i>
-        </button>
-        <button class="lightbox-nav next" onclick="nextLightboxImage()">
-            <i class="fas fa-chevron-right"></i>
-        </button>
+<!-- ================================================================ INVESTMENT -->
+<section class="section section--dark invest-section" id="investments">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Investment opportunities hub</span>
+        <h2 class="section-title">Invest in Tanzania. <span style="color:var(--brand-200)">Discover opportunities.</span> Build the future.</h2>
+        <p class="section-lead">Tourism, hospitality, sports infrastructure and transport projects, presented with clear information and a direct line to our investment team.</p>
+      </div>
+      <select class="input select-inline" id="invest-filter" aria-label="Filter investments" style="background:rgb(255 255 255 / .06);border-color:rgb(255 255 255 / .2);color:#fff"></select>
     </div>
+    <div class="grid grid-3" id="invest-grid"></div>
+    <div class="invest-cta">
+      <button class="btn btn--brand btn--lg" data-open-modal="investor-modal"><i class="fas fa-user-tie"></i> Become an investor</button>
+      <button class="btn btn--glass btn--lg" data-open-modal="proposal-modal"><i class="fas fa-file-signature"></i> Submit a proposal</button>
+    </div>
+    <p class="notice"><i class="fas fa-circle-info"></i><span>Opportunities are illustrative concepts, not offers or solicitations. Projected figures are indicative only; independent due diligence and professional advice are required before any investment.</span></p>
+  </div>
+</section>
 
-    <!-- Notification Toast -->
-    <div id="notification-toast" class="notification-toast"></div>
+<!-- ================================================================ SPORTS -->
+<section class="section" id="sports">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Marathon &amp; sports activities</span>
+        <h2 class="section-title">Run, ride, climb and celebrate</h2>
+        <p class="section-lead">Thrilling sporting events and outdoor adventures across East Africa. Register in minutes and add travel and stays.</p>
+      </div>
+    </div>
+    <div class="filters-row">
+      <label class="search-inline"><i class="fas fa-magnifying-glass"></i><input class="input" id="activity-search" placeholder="Search events…" aria-label="Search sports events"></label>
+      <div class="chips" id="activity-filters" role="group" aria-label="Activity type"></div>
+    </div>
+    <div class="grid grid-3" id="activity-grid"></div>
+    <p class="notice"><i class="fas fa-circle-info"></i><span>Event dates and participant numbers are illustrative and confirmed with each organiser. Official race registration is completed with the organiser where applicable.</span></p>
+  </div>
+</section>
 
-    <!-- Back to Top Button -->
-    <button id="back-to-top" class="back-to-top" onclick="scrollToTop()">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+<!-- ================================================================ DASHBOARD -->
+<section class="section section--dark" id="platform">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Platform performance dashboard</span>
+        <h2 class="section-title">Building East Africa’s travel &amp; events ecosystem</h2>
+        <p class="section-lead">Our 2027 platform goals and progress. Figures are targets, shown with progress so you can follow our growth.</p>
+      </div>
+    </div>
+    <div class="dash">
+      <div class="dash-cards" id="dash-cards"></div>
+      <div class="dash-chart reveal">
+        <h3>Planned monthly capacity, 2027 (travellers)</h3>
+        <p>Event-driven peaks around the mid-year football tournament window. Planning model, not reported results.</p>
+        <div class="chart-bars" id="chart-bars"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- JavaScript -->
-    <script src="js/script.js"></script>
+<!-- ================================================================ TRIP BUILDER -->
+<section class="section section--surface" id="trip-builder">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Create your custom trip</span>
+        <h2 class="section-title">Design your journey with live pricing</h2>
+        <p class="section-lead">Pick a destination, add a match, choose your hotel and extras. Your total updates instantly, with an instalment option.</p>
+      </div>
+    </div>
+    <div class="builder">
+      <div class="builder-form reveal">
+        <div><p class="label">1. Destination</p><div class="option-grid" id="b-dest"></div></div>
+        <div><p class="label">2. Football match (optional)</p><div class="option-grid" id="b-match"></div></div>
+        <div><p class="label">3. Accommodation</p><div class="option-grid" id="b-hotel"></div></div>
+        <div><p class="label">4. Extras</p><div class="option-grid" id="b-extras"></div></div>
+        <div class="form-row">
+          <div class="counter-field"><span class="label">Travellers</span><div><button type="button" data-counter="travelers" data-d="-1" aria-label="Fewer travellers">−</button><b id="b-travelers">2</b><button type="button" data-counter="travelers" data-d="1" aria-label="More travellers">+</button></div></div>
+          <div class="counter-field"><span class="label">Nights</span><div><button type="button" data-counter="nights" data-d="-1" aria-label="Fewer nights">−</button><b id="b-nights">4</b><button type="button" data-counter="nights" data-d="1" aria-label="More nights">+</button></div></div>
+        </div>
+        <div class="field"><label for="b-date">Travel date</label><input type="date" class="input" id="b-date"></div>
+      </div>
+      <aside class="summary" aria-live="polite">
+        <div class="summary__img"><img id="sum-img" src="images/prestiva/hero-safari.jpg" alt=""><b id="sum-title">Your custom trip</b></div>
+        <div class="summary__body">
+          <h3 style="color:#fff;font-size:1.1rem">Trip summary</h3>
+          <div class="summary__lines" id="sum-lines" style="margin-top:14px"></div>
+          <div class="summary__total"><span>Total cost</span><b id="sum-total">$0</b></div>
+          <div class="plan-toggle" role="group" aria-label="Payment plan"><button class="is-active" data-plan="full">Pay in full</button><button data-plan="instalments">Instalments</button></div>
+          <div class="plan-box" id="plan-box" hidden>
+            <label style="display:grid;gap:6px"><span style="display:flex;justify-content:space-between"><span>Months</span><b id="plan-months-label">6</b></span><input type="range" id="plan-months" min="2" max="12" value="6"></label>
+            <div><span>25% deposit today</span><b id="plan-deposit">$0</b></div>
+            <div><span>Monthly payment</span><b id="plan-monthly">$0</b></div>
+          </div>
+          <button class="btn btn--brand btn--lg btn--block" id="b-book" style="margin-top:18px"><i class="fas fa-wand-magic-sparkles"></i> Book custom trip</button>
+          <p style="margin-top:10px;font-size:12px;color:rgb(255 255 255 / .5);text-align:center">Indicative prices · confirmed by partners before payment</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ WHY PRESTIVA -->
+<section class="section">
+  <div class="container why-layout">
+    <div class="why-collage reveal">
+      <img src="images/prestiva/giraffe.jpg" alt="Giraffe at sunset on the savanna" loading="lazy">
+      <img src="images/prestiva/hotel-room.jpg" alt="Hotel room opening onto a garden" loading="lazy" style="aspect-ratio:1">
+      <img src="images/prestiva/conference.jpg" alt="Conference audience" loading="lazy" style="aspect-ratio:1">
+      <div class="float-card"><i class="fas fa-circle-check"></i><span><b>Confirmed before you pay</b><small>Partners accept first</small></span></div>
+    </div>
+    <div>
+      <div class="section-head reveal" style="margin-bottom:28px"><div><span class="eyebrow">Why choose Prestiva</span><h2 class="section-title">Built for travellers, partners and investors</h2></div></div>
+      <div class="why-grid" id="why-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ GALLERY -->
+<section class="section section--surface" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">Gallery</span><h2 class="section-title">Moments from Tanzania</h2></div>
+      <div class="chips" id="gallery-filters" role="group" aria-label="Filter gallery"></div>
+    </div>
+    <div class="gallery" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- ================================================================ TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-head section-head--center reveal"><div><span class="eyebrow">What our travelers say</span><h2 class="section-title">Stories from the journey</h2><p class="section-lead">Sample testimonials shown for the website preview. Verified guest reviews will replace them after launch.</p></div></div>
+    <div class="testimonials">
+      <div class="t-track" id="t-track"></div>
+    </div>
+    <div class="t-nav"><button class="arrow" id="t-prev" aria-label="Previous testimonial"><i class="fas fa-arrow-left"></i></button><div class="t-dots" id="t-dots"></div><button class="arrow" id="t-next" aria-label="Next testimonial"><i class="fas fa-arrow-right"></i></button></div>
+  </div>
+</section>
+
+<!-- ================================================================ PARTNERS -->
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-head section-head--center reveal"><div><span class="eyebrow">Business partnerships</span><h2 class="section-title">Grow with the Prestiva network</h2><p class="section-lead">The partner types we work with across the visitor economy.</p></div></div>
+    <div class="partners-grid" id="partners-grid"></div>
+    <div class="cta-band reveal">
+      <div><h3>Become a partner</h3><p>List your hotel, fleet, tours or events and reach international travellers.</p></div>
+      <a href="#contact" class="btn btn--brand btn--lg" data-topic="Partnership">Register your business <i class="fas fa-arrow-up-right-from-square"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--center reveal"><div><span class="eyebrow">Good to know</span><h2 class="section-title">Frequently asked questions</h2></div></div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<!-- ================================================================ CONTACT -->
+<section class="section section--surface" id="contact">
+  <div class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">Get in touch</span><h2 class="section-title">Let’s plan something unforgettable</h2><p class="section-lead">Our team in Dar es Salaam replies within one business day.</p></div></div>
+    <div class="contact-layout">
+      <div class="contact-cards">
+        <div class="contact-card"><i class="fas fa-location-dot"></i><div><small>Address</small><b>123 Tourism Street, Dar es Salaam, Tanzania</b></div></div>
+        <div class="contact-card"><i class="fas fa-phone"></i><div><small>Phone</small><b>+255 (123) 456-7890</b><b>+255 (123) 987-6543</b></div></div>
+        <div class="contact-card"><i class="fas fa-envelope"></i><div><small>Email</small><b><a href="mailto:info@prestiva.com">info@prestiva.com</a></b><b><a href="mailto:bookings@prestiva.com">bookings@prestiva.com</a></b></div></div>
+        <div class="contact-card"><i class="fas fa-clock"></i><div><small>Working hours</small><b>Mon – Fri: 9:00 AM – 6:00 PM</b><b>Sat &amp; Sun: 10:00 AM – 4:00 PM</b></div></div>
+      </div>
+      <form class="contact-form" id="contact-form" novalidate>
+        <h3 style="font-size:1.3rem">Send us a message</h3>
+        <div class="form-row">
+          <div class="field"><label for="c-name">Full name *</label><input class="input" id="c-name" name="name" autocomplete="name" required><span class="error-text"></span></div>
+          <div class="field"><label for="c-email">Email address *</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" required><span class="error-text"></span></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="c-phone">Phone number</label><input class="input" id="c-phone" name="phone" type="tel" autocomplete="tel"><span class="error-text"></span></div>
+          <div class="field"><label for="c-topic">Topic</label><select class="input" id="c-topic" name="topic"><option>Tour packages</option><option>Football packages</option><option>Miss World 2027</option><option>Hotels</option><option>Transport</option><option>Investment</option><option>Partnership</option><option>Sports events</option></select></div>
+        </div>
+        <div class="field"><label for="c-subject">Subject *</label><input class="input" id="c-subject" name="subject" required><span class="error-text"></span></div>
+        <div class="field"><label for="c-message">Message *</label><textarea class="input" id="c-message" name="message" rows="5" required></textarea><span class="error-text"></span></div>
+        <label class="check"><input type="checkbox" name="consent" required> I agree to be contacted about my enquiry.</label>
+        <button class="btn btn--brand btn--lg" type="submit"><i class="fas fa-paper-plane"></i> Send message</button>
+      </form>
+    </div>
+    <div class="map-frame"><iframe title="Map of Dar es Salaam" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Dar%20es%20Salaam%2C%20Tanzania&amp;z=12&amp;output=embed"></iframe></div>
+  </div>
+</section>
+
+<!-- ================================================================ NEWSLETTER -->
+<section class="newsletter">
+  <div class="container newsletter__grid">
+    <div class="reveal">
+      <span class="eyebrow">Newsletter</span>
+      <h2>Be first to know</h2>
+      <p>Travel updates, upcoming events, special offers and investment opportunities, monthly in your inbox.</p>
+    </div>
+    <form class="newsletter__box reveal" id="newsletter-form" novalidate>
+      <div class="topics" id="topics">
+        <button type="button" class="is-active">Travel updates</button><button type="button" class="is-active">Upcoming events</button><button type="button">Special offers</button><button type="button">Investment opportunities</button>
+      </div>
+      <div class="subscribe"><label for="newsletter-email" class="sr-only">Email</label><input type="email" id="newsletter-email" placeholder="Your email address" autocomplete="email"><button class="btn btn--brand" type="submit">Subscribe</button></div>
+      <p style="font-size:12px;margin-top:10px">Unsubscribe anytime. We never share your details.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ================================================================ FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a href="#home" class="logo logo--light"><svg class="logo-mark"><use href="#logo-mark"/></svg><span class="logo-text" style="display:grid"><b>Prestiva</b></span></a>
+        <p class="footer__about">Premium tourism, sports and event travel, hospitality, transport and investment for unforgettable East African experiences.</p>
+        <p class="footer__tag">Explore East Africa. Experience World-Class Events.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a><a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#destinations">Destinations</a></li><li><a href="#packages">Tour packages</a></li><li><a href="#hotels">Hotels</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+      <div><h4>Events</h4><ul><li><a href="#football">Football packages</a></li><li><a href="#miss-world">Miss World 2027</a></li><li><a href="#sports">Marathons &amp; sports</a></li><li><a href="#trip-builder">Trip builder</a></li></ul></div>
+      <div><h4>Business</h4><ul><li><a href="#investments">Investment hub</a></li><li><a href="#contact" data-topic="Partnership">Become a partner</a></li><li><a href="#transport">Transport</a></li><li><a href="#platform">Platform goals</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><i class="fas fa-location-dot"></i>Dar es Salaam, Tanzania</li><li><i class="fas fa-envelope"></i><a href="mailto:info@prestiva.com">info@prestiva.com</a></li><li><i class="fas fa-phone"></i>+255 (123) 456-7890</li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> Prestiva Limited. All rights reserved. <b>Powered by Destination Tanzania.</b></span>
+      <span>Photography: Unsplash contributors · <a href="#">Privacy</a> · <a href="#">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================================================================ OVERLAYS -->
+<div class="floating" id="floating">
+  <a class="wa" href="#contact" aria-label="Chat with us"><i class="fab fa-whatsapp"></i></a>
+  <button class="top" id="to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+</div>
+
+<!-- Search palette -->
+<div class="palette" id="palette" aria-hidden="true">
+  <div class="modal__backdrop" data-close-palette style="opacity:1"></div>
+  <div class="palette__panel" role="dialog" aria-modal="true" aria-label="Search Prestiva">
+    <div class="palette__input"><i class="fas fa-magnifying-glass"></i><input id="palette-input" placeholder="Search destinations, matches, hotels, events…" aria-label="Search"><kbd>Esc</kbd></div>
+    <div class="palette__results" id="palette-results"></div>
+  </div>
+</div>
+
+<!-- Favourites drawer -->
+<div class="drawer" id="fav-drawer" aria-hidden="true">
+  <div class="modal__backdrop" data-close-drawer style="opacity:1"></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="fav-title">
+    <div class="modal__head"><div><h2 id="fav-title">Saved favourites</h2><p>Stored on this device</p></div><button class="modal__close" data-close-drawer aria-label="Close"><i class="fas fa-xmark"></i></button></div>
+    <div class="drawer__list" id="fav-list"></div>
+  </aside>
+</div>
+
+<!-- Detail modal (destinations, investments) -->
+<div class="modal" id="detail-modal" aria-hidden="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal__head"><div><h2 id="detail-title">Details</h2><p id="detail-sub"></p></div><button class="modal__close" data-close-modal aria-label="Close"><i class="fas fa-xmark"></i></button></div>
+    <div class="modal__body" id="detail-body"></div>
+  </div>
+</div>
+
+<!-- Booking modal -->
+<div class="modal" id="booking-modal" aria-hidden="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+    <div class="modal__head"><div><h2 id="bk-title">Book with Prestiva</h2><p id="bk-item">Custom trip</p></div><button class="modal__close" data-close-modal aria-label="Close"><i class="fas fa-xmark"></i></button></div>
+    <form class="modal__body" id="booking-form" novalidate>
+      <div class="steps-bar" id="bk-steps"><div><span class="is-done"></span><small>Trip</small></div><div><span></span><small>Payment</small></div><div><span></span><small>Details</small></div><div><span></span><small>Review</small></div></div>
+      <div class="step is-active" data-step="1">
+        <div class="field"><label for="bk-select">What would you like to book?</label><select class="input" id="bk-select"></select></div>
+        <div><p class="label">Booking type</p><div class="option-grid" id="bk-type"></div></div>
+        <div class="form-row">
+          <div class="field"><label for="bk-from">Start date *</label><input class="input" type="date" id="bk-from" required><span class="error-text"></span></div>
+          <div class="field"><label for="bk-to">End date *</label><input class="input" type="date" id="bk-to" required><span class="error-text"></span></div>
+          <div class="field"><label for="bk-adults">Adults</label><input class="input" type="number" id="bk-adults" min="1" max="200" value="2"></div>
+          <div class="field"><label for="bk-children">Children</label><input class="input" type="number" id="bk-children" min="0" max="100" value="0"></div>
+        </div>
+      </div>
+      <div class="step" data-step="2">
+        <div class="option-grid" id="bk-plan"></div>
+        <div class="plan-box" id="bk-plan-box" style="border-color:var(--line)" hidden>
+          <label style="display:grid;gap:6px"><span style="display:flex;justify-content:space-between"><span>Monthly instalments</span><b id="bk-months-label">6</b></span><input type="range" id="bk-months" min="2" max="12" value="6"></label>
+          <div><span>25% deposit</span><b id="bk-deposit">$0</b></div><div><span>Per month</span><b id="bk-monthly">$0</b></div>
+        </div>
+        <div class="field"><label for="bk-currency">Pay in</label><select class="input" id="bk-currency"><option>USD</option><option>TZS</option><option>EUR</option><option>GBP</option><option>KES</option></select></div>
+        <p style="font-size:13.5px;color:var(--muted)"><i class="fas fa-shield-halved" style="color:var(--green)"></i> Payment is only requested after partners confirm availability.</p>
+      </div>
+      <div class="step" data-step="3">
+        <div class="form-row">
+          <div class="field"><label for="bk-name">Full name *</label><input class="input" id="bk-name" autocomplete="name" required><span class="error-text"></span></div>
+          <div class="field"><label for="bk-email">Email *</label><input class="input" id="bk-email" type="email" autocomplete="email" required><span class="error-text"></span></div>
+          <div class="field"><label for="bk-phone">Phone / WhatsApp</label><input class="input" id="bk-phone" type="tel" autocomplete="tel"><span class="error-text"></span></div>
+          <div class="field"><label for="bk-country">Country</label><input class="input" id="bk-country" autocomplete="country-name"></div>
+        </div>
+        <div class="field"><label for="bk-notes">Special requests</label><textarea class="input" id="bk-notes" rows="3" placeholder="Dietary needs, accessibility, celebrations…"></textarea></div>
+      </div>
+      <div class="step" data-step="4">
+        <div class="review" id="bk-review"></div>
+        <label class="check"><input type="checkbox" id="bk-terms"> I accept the booking terms and understand this is a request confirmed by partners before payment.</label>
+        <span class="error-text" id="bk-terms-error"></span>
+      </div>
+      <div class="step" data-step="5">
+        <div class="success">
+          <div class="success__icon"><i class="fas fa-check"></i></div>
+          <h3 style="font-size:1.5rem">Asante! Your request is in.</h3>
+          <p style="color:var(--muted);margin-top:8px">Our partners will confirm availability, then you’ll receive confirmation and payment details by email.</p>
+          <span class="ref" id="bk-ref">PRV-000000</span>
+          <p class="notice" style="text-align:left"><i class="fas fa-circle-info"></i><span>Website preview: no booking has been made and no payment has been taken.</span></p>
+        </div>
+      </div>
+    </form>
+    <div class="modal__foot">
+      <button class="btn btn--outline" id="bk-back">Cancel</button>
+      <div class="total"><small>Estimated total</small><b id="bk-total">Quoted on request</b></div>
+      <button class="btn" id="bk-next">Continue <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Form modal (investor, proposal, sports registration) -->
+<div class="modal" id="form-modal" aria-hidden="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="fm-title">
+    <div class="modal__head"><div><h2 id="fm-title">Form</h2><p id="fm-sub"></p></div><button class="modal__close" data-close-modal aria-label="Close"><i class="fas fa-xmark"></i></button></div>
+    <form class="modal__body" id="fm-form" novalidate></form>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-close" aria-label="Close"><i class="fas fa-xmark"></i></button>
+  <button class="lb-prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+  <figure style="margin:0"><img id="lb-img" src="images/prestiva/hero-safari.jpg" alt=""><p id="lb-cap"></p></figure>
+  <button class="lb-next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="js/script.js"></script>
 </body>
 </html>

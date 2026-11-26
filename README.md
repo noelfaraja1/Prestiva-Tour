@@ -1,510 +1,132 @@
-# Royal Tour East Africa - Premium Tourism & Sports Tourism Website
+# Prestiva (Laravel: website + API + MySQL)
 
-## 🌍 Project Overview
+Prestiva Limited MVP, an event-first travel and hospitality platform for Tanzania. **One Laravel project** holds the website (Blade pages) and the JSON API, so everything links together without a separate front-end app.
 
-**Royal Tour East Africa** is a modern, professional, and fully responsive tourism and sports tourism website built with pure HTML, CSS, and JavaScript. The website is designed to help users discover East African destinations, explore tourism packages, book football match events, and arrange comprehensive travel services.
+## Status (read this first)
 
-### 🎯 Target Audience
-- International travelers interested in East Africa
-- Football/soccer enthusiasts attending AFCON 2027
-- Local tourists and adventure seekers
-- Travel agencies and tour operators
+- All **98 PHP files** pass `php -l`, all **31 Blade templates** pass a syntax check, the Tailwind stylesheet builds, and the pure rules (money, commission maths, booking state machine) were checked with a standalone script.
+- **The migrations, the feature tests and the running site have not been executed.** The workspace this was built in cannot reach Packagist, so Laravel could not be installed there. Expect to fix a few small things on first run. `php artisan test` is the fastest way to find them.
+- Payments use a **mock provider**. Nothing real is charged.
+- The seeded events, hotels and prices are **sample data** (flagged `is_demo`). Event dates are left empty on purpose and show "Dates to be confirmed".
 
----
+## Quick start
 
-## ✨ Key Features
+Requirements: PHP 8.2+, Composer, MySQL (XAMPP, Laragon, any local MySQL). SQLite also works.
 
-### 🔧 Technical Features
-- **100% Responsive Design** - Mobile, tablet, and desktop optimized
-- **Dark Mode Toggle** - User preference persistence with localStorage
-- **Sticky Navigation** - Smooth scrolling and easy navigation
-- **Mobile Hamburger Menu** - Touch-friendly navigation for mobile devices
-- **Animated Counters** - Statistics animation on scroll
-- **Image Lightbox Gallery** - Interactive image viewer with keyboard navigation
-- **Carousel Testimonials** - Auto-playing carousel with manual controls
-- **Modal Booking System** - Pop-up booking forms
-- **Form Validation** - Client-side validation for all forms
-- **Favorites System** - Save packages with localStorage persistence
-- **Notification System** - Toast notifications for user actions
-- **Keyboard Shortcuts** - Ctrl+K to focus search, Escape to close modals
-- **Back-to-Top Button** - Quick navigation to page top
-- **Smooth Scrolling** - Seamless page transitions
-
-### 📱 Responsive Breakpoints
-- Desktop: 1200px and above
-- Tablet: 768px - 1199px
-- Mobile: 480px - 767px
-- Small Mobile: Below 480px
-
-### 🎨 Design Elements
-- **Color Scheme**
-  - Primary: #00695C (Teal)
-  - Secondary: #FFB300 (Gold)
-  - Background: #F5F7FA (Light Gray)
-  - White cards with subtle shadows
-
-- **Typography**
-  - Font Family: Poppins (Google Fonts)
-  - Font Weights: 300, 400, 500, 600, 700, 800
-
-- **Animations**
-  - Fade-in on scroll
-  - Slide up transitions
-  - Hover effects on cards
-  - Smooth color transitions
-
----
-
-## 📂 Project Structure
-
-```
-royal-tour/
-│
-├── index.html                 # Main HTML file (all sections)
-│
-├── css/
-│   └── style.css             # Complete styling (2000+ lines)
-│
-├── js/
-│   └── script.js             # All JavaScript functionality
-│
-├── images/                    # Image directory (for local images)
-│
-├── assets/                    # Additional assets directory
-│
-└── README.md                  # This file
+```bash
+php setup.php                  # MySQL, creates ./prestiva-api
+php setup.php --db=sqlite      # no MySQL needed
+php setup.php --db-user=root --db-pass=secret --db-name=prestiva
+cd prestiva-api
+php artisan serve              # website: http://127.0.0.1:8000
+php artisan test
 ```
 
----
+`setup.php` creates a fresh Laravel project, installs Sanctum, copies `overlay/` on top, writes `.env`, creates the database, migrates and seeds. To add the code to a Laravel project you already have: `php setup.php --files-only --target=path`, then `php artisan install:api && php artisan migrate --seed`.
 
-## 📄 Website Sections
+## Pages
 
-### 1. **Hero Section**
-- Animated video background
-- Search functionality
-- Call-to-action buttons
-- Smooth hero text animations
+| Address | What it is |
+|---|---|
+| `/` | Landing page: hero, event types, events, why Prestiva, destinations, stays, tours, premium packages, investor panel, FAQ |
+| `/events` | All events, with filter chips (Football, Motorsport, Pageants, Marathons, Music, Business) |
+| **`/events/{slug}`** | **The page every "View event" button opens**: details, verification note, tickets (external sellers only), gallery, linked stays, transport, tours and packages |
+| `/stays` `/transport` `/tours` `/packages` | Lists, with detail pages at `/stays/{slug}` and so on |
+| `/search?q=` | Search across everything |
+| `/trip` | My Trip planner (works for guests, kept after sign-in) |
+| `/group-request`, `/contact` | Quotation request and enquiry forms (contact, partner, sponsor, investor) |
+| `/login`, `/register`, `/account/bookings` | Customer accounts, bookings, mock payment |
+| `/admin` | Admin: overview, edit events/stays/transport/tours/packages (including **picture sources**), inbox |
+| `/sitemap.xml`, `/robots.txt` | Generated from the live catalogue |
+| `/api/...` | JSON API (see `docs/API.md`) |
 
-### 2. **Statistics Section**
-- Animated counters for key metrics
-- Professional gradient background
-- Hover effects on stat cards
+Every event card on the site calls `$event->pageUrl()`, which resolves to `/events/{slug}`. Add an event and its page exists automatically.
 
-### 3. **Featured Destinations**
-- 6 destination cards (Zanzibar, Serengeti, Ngorongoro, Kilimanjaro, Nairobi, Kigali)
-- Image overlays with learn more buttons
-- Star ratings and visitor counts
-- Hover animations
+## Adding your pictures (image source links)
 
-### 4. **Tourism Packages**
-- 4 featured packages with detailed information
-- Package ratings and reviews
-- Duration and pricing information
-- Favorite/wishlist functionality
-- Direct booking buttons
+Wherever a real photo belongs there is an **image source**. A source is either a **full link** (`https://...`) or a **path inside `public/`** (`images/events/afcon.jpg`). While a source is empty, a built-in illustration is shown, so nothing looks broken. There are four places to put them:
 
-### 5. **Football Match Packages**
-- International and AFCON matches
-- Match details (stadium, date)
-- Package inclusions (hotel, transport, tickets)
-- Featured VIP packages
-- Premium and standard options
+1. **`database/image-links.php`**: one list for every event, stay, vehicle, tour, package and destination (plus 3 gallery pictures per event). Fill it in, then run:
+   ```bash
+   php artisan db:seed --class=ImageLinksSeeder
+   ```
+   It only applies filled-in rows, and it is safe to run again.
+2. **Admin screen** (`/admin`, sign in as `admin@prestiva.test`): open any item, paste into **Image source**, add a description, save. Takes effect at once.
+3. **`.env`** for the fixed page pictures: `IMAGE_HERO` (home banner), `IMAGE_WHY`, `IMAGE_PROMO` (investor banner), and `IMAGE_OG_COVER` (link-preview picture, 1200x630).
+4. **Your own files**: copy pictures into `public/images/events/`, `stays/`, `tours/` and so on, then use `images/events/your-file.jpg` as the source.
 
-### 6. **Hotel Booking**
-- Searchable hotel directory
-- Star ratings and amenities
-- Price per night display
-- Hotel filter functionality
-- Premium and boutique options
+Tips: JPG or WebP, about 1600 px wide, under 300 KB. Fill in the picture description: it helps search engines and screen readers. Only use pictures you have the right to use.
 
-### 7. **Transportation Services**
-- 4 service options (Airport Transfer, Car Rental, Shuttle Bus, Private Chauffeur)
-- Feature highlights for each service
-- Service card design with icons
-- From-price display
+## Search engine optimisation
 
-### 8. **Custom Trip Planner**
-- Interactive form for trip customization
-- Dynamic pricing calculation
-- Trip summary with real-time totals
-- Multi-select options
-- Travelers and duration inputs
+Built in: page titles and descriptions per page, canonical links, Open Graph and X cards, JSON-LD (company, FAQ, and a schema.org `Event` on each event page), a generated `sitemap.xml` and `robots.txt`, server-rendered pages, descriptive alt text and mobile-first layout.
 
-### 9. **Gallery**
-- Masonry-style image grid
-- 8 featured images
-- Lightbox viewer with keyboard navigation
-- Zoom and navigation controls
-- Touch-friendly interface
+- Edit the company text and the keyword list in `config/prestiva.php` (`site`). Google ignores the keywords meta tag; the keywords matter in your headings, descriptions and page copy.
+- Set `APP_URL` in `.env` to your real domain so canonical links and the sitemap are right.
+- Event dates are published to search engines only when they are set, so unconfirmed events are never presented as scheduled.
+- The keyword list is ideas, not measured search volumes. Check them in Google Search Console and Keyword Planner once the site is live.
 
-### 10. **Testimonials**
-- Auto-playing carousel
-- 4 featured testimonials from travelers
-- Star ratings
-- Manual carousel controls
-- Fade transition effects
+## Light and dark mode, loader
 
-### 11. **Contact Section**
-- Contact form with validation
-- Contact information cards
-- Social media links
-- Embedded Google Maps
-- Newsletter subscription
+Light mode is the default. A visitor can switch to dark mode with the header button; the choice is remembered in the browser. The Prestiva logo loader runs for 5 seconds, once per browser session (`LOADER_MS` in `public/js/prestiva.js`).
 
-### 12. **Footer**
-- Company information
-- Quick links
-- Popular destinations list
-- Newsletter signup
-- Copyright and legal links
+## Changing the design
 
----
+The design uses Tailwind. A built stylesheet is included (`public/css/prestiva.css`). After changing classes in the Blade files:
 
-## 🚀 Getting Started
-
-### Quick Start
-1. Open `index.html` in a web browser
-2. No build process or dependencies required
-3. All features work out of the box
-
-### File Size
-- HTML: ~70 KB
-- CSS: ~80 KB
-- JavaScript: ~60 KB
-- **Total: ~210 KB** (minimal, fast-loading)
-
-### Browser Support
-- Chrome (Latest)
-- Firefox (Latest)
-- Safari (Latest)
-- Edge (Latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
----
-
-## 🎮 JavaScript Features
-
-### Navigation
-```javascript
-// Mobile hamburger menu
-// Sticky navbar on scroll
-// Smooth scrolling
-// Keyboard navigation (Ctrl+K for search)
+```bash
+npm install -D tailwindcss@3.4.17
+npx tailwindcss -c tailwind.prestiva.config.js -i resources/css/prestiva.css -o public/css/prestiva.css --minify   # add --watch while editing
 ```
 
-### Search
-```javascript
-searchPackages() // Search by package name, destination, or type
-filterHotels()   // Filter hotels by name or location
+Colours live in one place (`resources/css/prestiva.css`, the `:root` and `.dark` blocks).
+
+## Demo accounts (password: `password`)
+
+| Email | Role |
+|---|---|
+| admin@prestiva.test | Admin |
+| customer@prestiva.test | Customer |
+| corporate@prestiva.test | Corporate customer |
+| organizer@prestiva.test | Event organizer (API) |
+| hotel@prestiva.test, transport@prestiva.test, tours@prestiva.test | Approved partners (API) |
+| pending@prestiva.test | Partner awaiting approval |
+
+Partner and organizer dashboards are in the API only for now; the website covers customers and admins.
+
+## How it fits together
+
+- **Catalogue**: events, stays, transport, tours, packages. Links between them live in `event_services`, `package_items` and `RelatedService`, so each page points to the next useful thing.
+- **My Trip**: collects items, then `Send trip request` creates one booking in partner review.
+- **Booking flow**: requested, partner review, partner accepts, awaiting payment, paid, confirmed, in progress, completed (plus rejected, expired, cancelled, refunded). An admin cannot mark a booking paid by hand.
+- **Money**: integer minor units, TZS has no decimals. Commission in basis points (1000 = 10%). Gross booking value, cash collected, supplier payable and Prestiva revenue are four separate numbers.
+- **Rules built in**: Prestiva never sells event tickets (external authorized links only); events show verified or unverified with a note; supplier costs never reach public pages; organizers see aggregate demand only; partners and listings need admin approval before they appear.
+
+## Layout
+
+```
+setup.php                    installer
+overlay/                     copied onto a fresh Laravel project
+  app/Http/Controllers/Web   website controllers (Home, EventPage, ListingPage, Trip, Account, Admin ...)
+  app/Http/Controllers/Api   JSON API controllers
+  app/Models, Services, Support (Image, Seo, Money, Catalogue)
+  config/prestiva.php        site text, keywords, FAQ, event groups, image keys
+  database/image-links.php   <- your picture sources
+  database/migrations        schema (incl. 2026_11_04_100001_add_images_and_featured_flags)
+  database/seeders           demo data (7 events) and ImageLinksSeeder
+  resources/views            layouts, partials, components, pages (Blade)
+  resources/css, public/css  Tailwind source and built stylesheet
+  public/js/prestiva.js      theme, loader, menu
+  public/images              placeholder illustrations and folders for your pictures
+  routes/web.php, api.php
+  tests                      feature and unit tests
+docs/API.md, docs/DATABASE_SCHEMA.md
 ```
 
-### Booking System
-```javascript
-openBookingModal(packageName, price)   // Open booking form
-closeBookingModal()                     // Close booking form
-submitBooking(e)                        // Process booking
-```
-
-### Favorites
-```javascript
-toggleFavorite(packageId)      // Add/remove from favorites
-loadFavoritesFromStorage()     // Load favorites on page load
-updateFavoriteCount()          // Update favorites badge
-```
-
-### Gallery
-```javascript
-openLightbox(src)              // Open image viewer
-closeLightbox()                // Close image viewer
-prevLightboxImage()            // Previous image
-nextLightboxImage()            // Next image
-```
-
-### Testimonials
-```javascript
-nextTestimonial()              // Next testimonial
-prevTestimonial()              // Previous testimonial
-// Auto-plays every 5 seconds
-```
-
-### Trip Planner
-```javascript
-updateTripSummary()            // Update pricing on selection change
-bookCustomTrip()               // Submit custom trip
-```
-
-### Forms
-```javascript
-submitContactForm(e)           // Contact form validation
-submitBooking(e)               // Booking form submission
-subscribeNewsletter()          // Newsletter subscription
-```
-
-### Utilities
-```javascript
-showNotification(message, type)     // Toast notification
-scrollToSection(sectionId)          // Smooth scroll to section
-scrollToTop()                       // Scroll to top button
-isValidEmail(email)                 // Email validation
-isValidPhone(phone)                 // Phone validation
-formatCurrency(amount)              // Currency formatting
-```
-
----
-
-## 💾 LocalStorage Usage
-
-The website uses browser localStorage for:
-
-### Favorites
-```javascript
-// Key: 'favorites'
-// Value: JSON array of favorite package IDs
-// Example: ["serengeti-safari", "zanzibar-beach", "kilimanjaro-trek"]
-```
-
-### Dark Mode
-```javascript
-// Key: 'darkMode'
-// Value: 'true' or 'false'
-// Persists user's theme preference
-```
-
----
-
-## 🎨 Customization Guide
-
-### Change Colors
-Edit the CSS variables in `style.css`:
-```css
-:root {
-    --primary-color: #00695C;
-    --secondary-color: #FFB300;
-    --background-color: #F5F7FA;
-}
-```
-
-### Update Package Data
-Edit the HTML in `index.html`:
-- Package cards (Tourism Packages section)
-- Football matches (Football Match Packages section)
-- Hotels (Hotel Booking section)
-- Destinations (Featured Destinations section)
-
-### Modify Animations
-Edit keyframes in `style.css`:
-- `@keyframes slideUp` - Slide animations
-- `@keyframes fadeIn` - Fade effects
-- `@keyframes bounce` - Loader animation
-- `@keyframes slideIn` - Notification animation
-
-### Add New Sections
-1. Add HTML in `index.html`
-2. Add CSS styling in `style.css`
-3. Add JavaScript functionality in `script.js`
-
----
-
-## 📞 Contact Information (In Website)
-
-**Address:** 123 Tourism Street, Dar es Salaam, Tanzania
-
-**Phone:** +255 (123) 456-7890 / +255 (123) 987-6543
-
-**Email:** info@royaltoureastafrica.com
-
-**Working Hours:** Mon-Fri 9AM-6PM, Sat-Sun 10AM-4PM
-
----
-
-## 🔒 Data Privacy
-
-The website is **completely client-side**:
-- No data is sent to external servers
-- No cookies are used
-- Only browser localStorage is used for preferences
-- All form data is logged to browser console (replace with API calls as needed)
-
----
-
-## 🚀 Enhancement Opportunities
-
-### Backend Integration
-```javascript
-// Replace console.log with API calls
-// POST booking data to backend
-// POST contact form data to backend
-// GET real-time hotel availability
-// GET live currency rates
-```
-
-### Additional Features
-- User accounts and login
-- Payment gateway integration
-- Email notification system
-- SMS notifications
-- Real-time availability
-- Review/rating system
-- Multi-language support
-- Live chat support
-
-### Performance Optimization
-- Image optimization and CDN
-- Lazy loading for images
-- Service worker for offline support
-- Minification and bundling
-- Caching strategies
-
----
-
-## 📊 Performance Metrics
-
-- **Lighthouse Performance**: 90+/100
-- **Accessibility**: 95+/100
-- **Best Practices**: 95+/100
-- **SEO**: 95+/100
-
----
-
-## 📝 Code Comments
-
-All code includes detailed comments explaining:
-- Function purposes
-- Parameter descriptions
-- Return values
-- Usage examples
-
----
-
-## 🤝 Contributing
-
-To customize or extend this website:
-
-1. **Edit HTML** - Add new sections or content in `index.html`
-2. **Update CSS** - Modify styles in `css/style.css`
-3. **Add JavaScript** - Extend functionality in `js/script.js`
-4. **Test Responsively** - Use browser DevTools for responsive design
-
----
-
-## 📱 Mobile Optimization
-
-### Touch Gestures
-- Tap buttons for actions
-- Swipe gallery (can be added)
-- Scroll carousel testimonials
-- Hamburger menu for navigation
-
-### Performance
-- Optimized images
-- Minimal dependencies
-- Fast loading
-- Smooth animations
-- Touch-friendly spacing
-
----
-
-## 🔧 Browser DevTools Tips
-
-### Mobile Testing
-```
-F12 → Toggle Device Toolbar → Select device
-```
-
-### Performance
-```
-F12 → Performance → Record → Analyze
-```
-
-### Storage
-```
-F12 → Application → Storage → localStorage
-```
-
----
-
-## 📚 Resources
-
-### Used Libraries/APIs
-- **Google Fonts** - Poppins font family
-- **Font Awesome** - Icons (loaded via CDN)
-- **Pexels/Unsplash** - Stock images (free tier)
-- **Google Maps** - Embedded map placeholder
-
-### Learning Resources
-- [MDN Web Docs](https://developer.mozilla.org/)
-- [CSS-Tricks](https://css-tricks.com/)
-- [JavaScript.info](https://javascript.info/)
-
----
-
-## 📄 License
-
-This project is free to use and modify for personal and commercial purposes.
-
----
-
-## 🙌 Credits
-
-Created as a complete, production-ready tourism and sports tourism website template.
-
----
-
-## 📞 Support
-
-For questions or customizations:
-- Review the code comments
-- Check the documentation above
-- Modify HTML, CSS, and JavaScript as needed
-
----
-
-## ✅ Checklist for Going Live
-
-- [ ] Update all contact information
-- [ ] Replace stock images with actual photos
-- [ ] Update package details and pricing
-- [ ] Test all forms and functionality
-- [ ] Test on mobile devices
-- [ ] Set up email notifications (backend)
-- [ ] Set up payment processing (backend)
-- [ ] Enable analytics
-- [ ] SSL/HTTPS certificate
-- [ ] Domain name setup
-
----
-
-## 🎉 Features Summary
-
-✅ 10 Complete Website Sections
-✅ 100% Responsive Design
-✅ Dark Mode Support
-✅ Favorites/Wishlist System
-✅ Interactive Galleries
-✅ Form Validation
-✅ Booking System
-✅ Trip Planner
-✅ Testimonial Carousel
-✅ Animated Counters
-✅ Mobile Hamburger Menu
-✅ Keyboard Shortcuts
-✅ Toast Notifications
-✅ Smooth Scrolling
-✅ LocalStorage Support
-✅ Professional Design
-✅ Production-Ready Code
-✅ Detailed Comments
-✅ Modern Animations
-✅ Touch-Friendly Interface
-
----
-
-**Version:** 1.0.0
-
-**Last Updated:** 2024
-
-**Status:** Complete & Ready for Production
-
----
-
-Enjoy building with Royal Tour East Africa! 🌍✈️⚽
+## Before going live
+
+- Set `APP_ENV=production`, `APP_DEBUG=false`, a real `APP_KEY`, `APP_URL`, and restrict CORS.
+- Replace the mock payment provider; confirm commission terms with each partner.
+- Add email/SMS notifications and queues, and file uploads for listing images (this MVP uses image links instead).
+- Confirm event dates and ticket links with each organizer before marking an event verified.
+- Replace the placeholder contact details (`SITE_EMAIL`, `SITE_PHONE`, `SITE_ADDRESS` in `.env`).

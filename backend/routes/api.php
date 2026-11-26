@@ -288,8 +288,8 @@ Route::get('/health', function () {
 // API Documentation
 Route::get('/api/documentation', function () {
     return response()->json([
-        'name' => 'Royal Tour East Africa 2027 API',
+        'name' => 'Prestiva East Africa 2027 API',
         'version' => '1.0',
-        'documentation' => 'https://docs.royaltoureastafrica.com',
+        'documentation' => 'https://docs.prestiva.com',
     ]);
 });

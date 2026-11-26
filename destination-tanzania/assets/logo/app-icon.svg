@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Destination Tanzania app icon">
+  <!-- App icon / favicon: emblem on a navy rounded square. Platforms apply their own corner mask. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14325C"/><stop offset="1" stop-color="#0B1F3A"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="translate(76 76) scale(5.625)">
+  <defs>
+    <clipPath id="dt-c"><circle cx="32" cy="32" r="27"/></clipPath>
+    <linearGradient id="dt-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1F3A"/>
+      <stop offset="1" stop-color="#14325C"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30.5" fill="none" stroke="#C9A227" stroke-width="3"/>
+  <circle cx="32" cy="32" r="27" fill="url(#dt-sky)"/>
+  <g clip-path="url(#dt-c)">
+    <circle cx="42" cy="22" r="6" fill="#C9A227"/>
+    <path d="M2 46 L20 27 Q24 23 28 22.4 Q32 22 36 22.6 Q40 23.4 44 28 L62 46 Z" fill="#2E7D4F"/>
+    <path d="M21.6 25.4 Q24.4 22.8 28 22.4 Q32 22 36 22.6 Q39.6 23.2 42.4 26.2 L38.6 25.2 L35.6 27.6 L32.4 24.8 L29 27.8 L25.8 25.4 Z" fill="#FFFFFF"/>
+    <rect x="0" y="45" width="64" height="20" fill="#1BA6A6"/>
+    <path d="M0 50 Q8 46.5 16 50 T32 50 T48 50 T64 50" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M0 56 Q8 52.5 16 56 T32 56 T48 56 T64 56" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <path d="M32 0.5 L33.6 4 L32 3.2 L30.4 4 Z" fill="#C9A227"/>
+  </g>
+</svg>
