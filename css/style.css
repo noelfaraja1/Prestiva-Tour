@@ -237,8 +237,8 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
 .hero__overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(5 20 39 / .9) 0%, rgb(10 35 66 / .6) 48%, rgb(10 35 66 / .15) 100%), linear-gradient(0deg, var(--navy-950) 0%, transparent 38%); }
 .hero__content { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--header-h) + 48px); padding-bottom: 32px; }
 .hero__brand { font: 700 14px var(--font-display); letter-spacing: .42em; color: var(--brand-200); }
-.hero h1 { margin-top: 18px; color: #fff; font-size: clamp(2.5rem, 6.4vw, 5rem); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; max-width: 15ch; }
-.hero h1 .word { display: inline-block; opacity: 0; transform: translateY(30px); filter: blur(8px); animation: wordIn .7s var(--ease) forwards; margin-right: .22em; }
+.hero h1 { margin-top: 18px; color: #fff; font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; max-width: 19ch; }
+.hero h1 .word { display: inline-block; opacity: 0; transform: translateY(30px); filter: blur(8px); animation: wordIn .7s var(--ease) forwards; }
 .hero h1 .accent { color: var(--brand-200); }
 @keyframes wordIn { to { opacity: 1; transform: none; filter: none; } }
 .hero__text { margin-top: 22px; max-width: 58ch; font-size: clamp(1.02rem, 1.6vw, 1.2rem); color: rgb(255 255 255 / .82); }
